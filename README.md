@@ -36,7 +36,7 @@ Sau buổi này, bạn làm được:
 
 <p align="center"><img src="docs/images/quy-trinh-triage.svg" alt="Sáu bước của buổi lab, từ thẻ báo cáo đến quyết định, kèm tệp nộp ở mỗi bước" width="760"></p>
 
-Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA nên không có ảnh chụp. Lab đầy đủ có thêm hình sáu loại episode và hình dạng thường gặp theo nguyên nhân gốc.
+Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA nên không có ảnh chụp. Xem [hướng dẫn bằng hình](#hướng-dẫn-bằng-hình--thử-nhìn-trước-khi-mở-lời-giải) bên dưới.
 
 ## Bắt đầu ở đây
 
@@ -50,6 +50,64 @@ Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA 
 | Biết cách chấm | [RUBRIC.md](RUBRIC.md) | — |
 | Giữ đúng quy định dữ liệu | [RULES.md](RULES.md) | Không commit dữ liệu |
 | Nộp bài | [SUBMISSION.md](SUBMISSION.md) | Tag `fixes-d28`, `nop-d28` |
+
+## Hướng dẫn bằng hình · Thử nhìn trước khi mở lời giải
+
+Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode, mở episode trong công cụ, rồi đọc hình dạng lỗi trên bản đồ nhiệt. Mọi hình là sơ đồ tự tạo, số track và mã episode đều giả.
+
+### A · Sáu loại episode lỗi
+
+![Sáu ô sơ đồ nhìn từ trên xuống: miss, fp, id, cls, yaw, size. Dưới cùng là dải frame minh họa cách gộp frame lỗi thành episode.](docs/images/sau-loai-episode.svg)
+
+Hộp viền liền là **nhãn**, hộp viền đứt là **dự đoán v2**, chấm xanh là điểm LiDAR. `miss` và `fp` là hai phía của cùng một lần khớp hỏng. Bốn loại còn lại (`id`, `cls`, `yaw`, `size`) xảy ra khi hai hộp đã khớp vị trí nhưng sai thuộc tính. Các frame lỗi cùng track, cùng loại được gộp thành một episode nếu khoảng trống giữa chúng không quá 2 frame.
+
+**Thử nhìn:** Track L7 có lỗi `miss` ở frame 20, 21 và 24. Đó là mấy episode? Nếu frame cuối là 25 thì sao?
+
+<details>
+<summary>Mở lời giải · Gộp episode</summary>
+
+Frame 20, 21, 24 là **một** episode: giữa 21 và 24 trống 2 frame (22, 23), vẫn trong ngưỡng. Với 20, 21, 25 thì khoảng trống là 3 frame, nên tách thành **hai** episode. Kiểm bằng `python -m evalkit --episodes sequence_0N`.
+
+</details>
+
+### B · Mở một episode trong `error_triage.html`
+
+![Thẻ 3 của error_triage.html với 8 vòng số: mã nhóm, các thẻ, danh sách mẫu 40, trình xem BEV, đồ thị số điểm, ô nguyên nhân gốc, nút xuất nhập, ô bằng chứng.](docs/images/giao-dien-error-triage.svg)
+
+| Số | Làm gì |
+| --- | --- |
+| 1 | Nhập mã nhóm, bấm **Lấy mẫu 40 episode**. Mẫu cố định theo mã. |
+| 2 | Thẻ 1 xem số đội mô hình công bố, thẻ 2 xem bản đồ nhiệt, thẻ 3 phân loại, thẻ 4 sửa nhãn. |
+| 3 | Bấm một dòng trong danh sách để mở episode. Cột **Gán** hiện mã đã chọn. |
+| 4 | Trình xem BEV: điểm LiDAR, nhãn (xanh), v2 (cam). Kéo thanh frame để xem trước và sau episode. |
+| 5 | Đồ thị số điểm trong hộp theo frame. Thưa dần hay mất đột ngột? |
+| 6 | Chọn một mã nguyên nhân gốc: MDL, LBL, SNS hoặc PRC. |
+| 7 | Xuất `triage.json` thường xuyên. Xuất `sample40.json` để nộp. |
+| 8 | Ghi bằng chứng có ít nhất một con số. Nếu là lỗi nhãn, đẩy track sang bảng sửa nhãn ở thẻ 4. |
+
+**Thử nhìn:** Một episode `miss` kéo dài 3 frame. Đồ thị ở vòng 5 cho thấy hộp nhãn luôn có hơn 40 điểm, xe cách 12 m, nhãn không đổi kích thước. Nghiêng về mã nào, và cần thêm số nào trước khi gán?
+
+<details>
+<summary>Mở lời giải · Bằng chứng trước, mã sau</summary>
+
+Nghiêng về **MDL**: vật gần, đủ điểm, nhãn ổn định mà v2 vẫn bỏ sót. Trước khi gán, xem v1 có bỏ sót ở cùng frame không (`python -m evalkit --episodes sequence_0N --v1`), và frame đó có nằm sát khoảng đứt dữ liệu không. Nếu sát khoảng đứt thì PRC vẫn còn khả năng.
+
+</details>
+
+### C · Hình dạng lỗi trên bản đồ nhiệt (thẻ 2)
+
+![Bốn bản đồ nhiệt nhỏ, mỗi bản một hình dạng: nhiều track lỗi cùng lúc sát khoảng đứt, dự đoán ổn định không có nhãn, lỗi nhấp nháy và đổi ID, bỏ sót khi điểm LiDAR thưa dần.](docs/images/hinh-dang-nguyen-nhan.svg)
+
+Mỗi dòng là một track (L = nhãn, P = dự đoán), mỗi ô là một frame, màu ô là loại episode. Hình dạng chỉ cho bạn **giả thuyết** đầu tiên. Mã cuối cùng phải dựa trên số đo của chính episode đó.
+
+**Thử nhìn:** Ở ô trên bên trái, lỗi của nhiều track dồn ngay sau vạch đỏ. Số đo nào sẽ **bác bỏ** giả thuyết PRC?
+
+<details>
+<summary>Mở lời giải · Kiểm giả thuyết PRC</summary>
+
+Đếm số track lỗi trong 2 frame quanh khoảng đứt và so với các frame khác của cùng sequence. Nếu hai tỉ lệ gần bằng nhau, khoảng đứt không giải thích được lỗi, nên quay lại xét MDL hoặc SNS cho từng track. Chiều ngược lại cũng cần kiểm: nếu v1 cũng lỗi đúng các frame đó, nguyên nhân nhiều khả năng nằm ở dữ liệu hoặc quy trình chứ không ở v2.
+
+</details>
 
 ## Chuẩn bị
 
@@ -102,12 +160,6 @@ gantt
 | `python -m evalkit --sample MA_NHOM` | Ghi `ket-qua/sample40.json` | Mẫu cố định theo mã nhóm |
 | `error_triage.html` | Thẻ báo cáo, bản đồ nhiệt episode, mẫu 40 episode, trình xem BEV, gán nguyên nhân, bảng sửa nhãn | Mẫu 40 episode; 30 thao tác sửa |
 | `templates/` | Khuôn cho mọi tệp nộp | Chép sang `ket-qua/` rồi điền |
-
-<p align="center"><img src="docs/images/giao-dien-error-triage.svg" alt="Thẻ 3 của error_triage.html với 8 chú thích đánh số" width="760"></p>
-
-Thẻ 3 của `error_triage.html`: chọn episode ở cột trái, xem BEV và đồ thị số điểm, gán nguyên nhân gốc, ghi bằng chứng có số. Mã episode trong hình là giả.
-
-<p align="center"><img src="docs/images/sau-loai-episode.svg" alt="Sáu loại episode lỗi và quy tắc gộp frame thành episode" width="760"></p>
 
 Ghi chú của `error_triage.html` lưu trong trình duyệt (localStorage) theo mã nhóm. Xuất `triage.json` thường xuyên; xóa dữ liệu trình duyệt là mất ghi chú.
 
