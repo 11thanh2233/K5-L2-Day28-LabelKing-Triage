@@ -53,7 +53,7 @@ Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA 
 
 ## Hướng dẫn bằng hình · Thử nhìn trước khi mở lời giải
 
-Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode, mở episode trong công cụ, rồi đọc hình dạng lỗi trên bản đồ nhiệt. Hình A là ảnh chụp CVAT thật trên dữ liệu công khai PandaSet, với sáu lỗi được cấy vào bản v2. Hình B và C là sơ đồ tự tạo, số track và mã episode đều giả. Không hình nào dùng dữ liệu VinFast.
+Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode, mở episode trong công cụ, rồi đọc hình dạng lỗi trên bản đồ nhiệt. Hình A là ảnh chụp CVAT thật trên dữ liệu công khai PandaSet, với sáu lỗi được cấy vào bản v2. Hình B và C là ảnh chụp thật `error_triage.html` của lab, chạy trên một gói minh họa dựng từ cùng cảnh PandaSet, với lỗi được cấy có chủ đích. Không hình nào dùng dữ liệu VinFast.
 
 ### A · Sáu loại episode lỗi
 
@@ -74,7 +74,7 @@ Frame 20, 21, 24 là **một** episode: giữa 21 và 24 trống 2 frame (22, 23
 
 ### B · Mở một episode trong `error_triage.html`
 
-![Thẻ 3 của error_triage.html với 8 vòng số: mã nhóm, các thẻ, danh sách mẫu 40, trình xem BEV, đồ thị số điểm, ô nguyên nhân gốc, nút xuất nhập, ô bằng chứng.](docs/images/giao-dien-error-triage.svg)
+![Ảnh chụp thẻ 3 của error_triage.html với mã nhóm NHOM14, đang mở episode 04-miss-L6611-34 ở frame 38. Tám vòng số vàng: mã nhóm, các thẻ, cột Gán của danh sách mẫu 40, trình xem BEV, đồ thị số điểm, ô nguyên nhân gốc, nút xuất nhập, ô bằng chứng.](docs/images/cvat/giao-dien-error-triage-that.png)
 
 | Số | Làm gì |
 | --- | --- |
@@ -98,7 +98,7 @@ Nghiêng về **MDL**: vật gần, đủ điểm, nhãn ổn định mà v2 v�
 
 ### C · Hình dạng lỗi trên bản đồ nhiệt (thẻ 2)
 
-![Bốn bản đồ nhiệt nhỏ, mỗi bản một hình dạng: nhiều track lỗi cùng lúc sát khoảng đứt, dự đoán ổn định không có nhãn, lỗi nhấp nháy và đổi ID, bỏ sót khi điểm LiDAR thưa dần.](docs/images/hinh-dang-nguyen-nhan.svg)
+![Bốn ảnh chụp bản đồ nhiệt ở thẻ 2 của error_triage.html, mỗi ảnh một hình dạng: PRC nhiều track lỗi cùng lúc ngay sau khoảng đứt, LBL lỗi fp, size, cls kéo dài suốt cả track, MDL bỏ sót bật tắt trên xe gần nhiều điểm cùng một cột đổi ID, SNS bỏ sót thành đoạn dài khi điểm LiDAR thưa ở xa.](docs/images/cvat/hinh-dang-nguyen-nhan-that.png)
 
 Mỗi dòng là một track (L = nhãn, P = dự đoán), mỗi ô là một frame, màu ô là loại episode. Hình dạng chỉ cho bạn **giả thuyết** đầu tiên. Mã cuối cùng phải dựa trên số đo của chính episode đó.
 
