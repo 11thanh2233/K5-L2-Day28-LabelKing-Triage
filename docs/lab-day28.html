@@ -52,6 +52,7 @@
   .c1 { background: #6b7785; } .c2 { background: #2e548a; } .c3 { background: #4a3fa8; } .c4 { background: #d98a1c; } .c5 { background: #2f8f5b; } .c6 { background: #c83538; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px 40px; }
   @media print { nav.toc { display: none; } section.part { break-inside: avoid; } }
+  figure { margin: 16px 0; text-align: center; } figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; } figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -89,6 +90,7 @@
     <li>Sửa nhãn có bằng chứng từ LiDAR/camera, không sửa cho khớp dự đoán của mô hình.</li>
     <li>Quyết định Release / Hold / Rework kèm điều kiện, và bảo vệ quyết định trước đội mô hình.</li>
   </ol>
+  <figure><img src="images/quy-trinh-triage.svg" alt="Sáu bước của buổi lab, từ thẻ báo cáo đến quyết định, kèm tệp nộp ở mỗi bước" loading="lazy"><figcaption>Hình 1. Quy trình 180 phút và tệp nhóm nộp ở mỗi bước. Sơ đồ minh họa, không chứa dữ liệu thật.</figcaption></figure>
   <div class="box"><b class="t">Nối với các buổi trước</b> Ngày 26: nhất quán theo track (ID, kích thước, hướng). Ngày 27: kiểm định Camera–LiDAR, ngân sách theo track, <code>fusion_viewer.html</code>. Hôm nay hai khả năng đó được dùng để đọc lỗi của mô hình, nên cần phân biệt lỗi của nhãn với lỗi của mô hình.</div>
   <div class="box warn"><b class="t">Điều cần nhớ ngay từ đầu</b>
     Nhóm <b>không</b> được cung cấp nhãn chuẩn và không được biết số lượng hay vị trí lỗi trong nhãn. Mọi kết luận phải dựa trên số liệu tự đo từ dữ liệu được giao. Coach chấm bài nộp và chỉ trả điểm tổng hợp.</div>
@@ -137,6 +139,7 @@
     <tr><td><code>yaw</code></td><td>Hướng của dự đoán và của nhãn lệch hơn 90°</td></tr>
     <tr><td><code>size</code></td><td>Tỉ lệ kích thước dự đoán/nhãn lớn hơn 1,3 (hoặc nhỏ hơn 1/1,3)</td></tr>
   </table>
+  <figure><img src="images/sau-loai-episode.svg" alt="Sáu loại episode lỗi miss, fp, id, cls, yaw, size và quy tắc gộp frame thành episode" loading="lazy"><figcaption>Hình 2. Sáu loại episode và quy tắc gộp (khoảng trống ≤ 2 frame thì nối). Sơ đồ tổng hợp, không phải ảnh dữ liệu thật.</figcaption></figure>
   <div class="box"><b class="t">Nguyên tắc</b> Chạy script thì không giới hạn; mẫu 40 episode thì có hạn. Hãy đo toàn bộ bằng <code>evalkit</code> để chọn lát đáng chú ý, rồi dùng thời gian xem từng episode cho phần mẫu được giao.</div>
 </section>
 
@@ -201,6 +204,7 @@
     <li>Khi hai giả thuyết cùng giải thích được dữ liệu, nêu cả hai và nêu phép đo nào sẽ phân biệt chúng.</li>
     <li>Xuất <code>triage.json</code> (và <code>sample40.json</code>) bằng nút xuất của công cụ.</li>
   </ul>
+  <figure><img src="images/giao-dien-error-triage.svg" alt="Giao diện thẻ 3 của error_triage.html với 8 chú thích đánh số" loading="lazy"><figcaption>Hình 3. Thẻ 3 của <code>error_triage.html</code>: chọn episode, xem BEV và đồ thị số điểm, gán nguyên nhân, ghi bằng chứng. Mã episode trong hình là giả.</figcaption></figure>
   <div class="box"><b class="t">Tránh một lỗi phổ biến</b> Không gán cả nhóm episode cùng loại cho cùng một nguyên nhân chỉ vì chúng cùng loại. Bảng ở mục 6 là gợi ý về hình dạng episode, <b>không phải đáp án</b>; số liệu của từng episode quyết định.</div>
 
   <h3>T5 · Sửa nhãn có bằng chứng (90–110′)</h3>
@@ -253,6 +257,7 @@
     <tr><td>Nhiều episode đồng thời trên nhiều track trong cùng các frame, gần khoảng đứt dữ liệu, hoặc frame nhãn bị lệch</td><td><code>PRC</code></td></tr>
     <tr><td>Một track có kích thước trôi, hướng lật hoặc class sai suốt cả track</td><td><code>LBL</code></td></tr>
   </table>
+  <figure><img src="images/hinh-dang-nguyen-nhan.svg" alt="Bốn hình dạng thường gặp trên bản đồ nhiệt episode ứng với PRC, LBL, MDL, SNS" loading="lazy"><figcaption>Hình 4. Hình dạng thường gặp trên bản đồ nhiệt. Đây là gợi ý để đặt giả thuyết, không phải đáp án; số liệu của từng episode quyết định.</figcaption></figure>
   <div class="box"><b class="t">Quy tắc bằng chứng</b> Luôn có con số. Khi hai giả thuyết cùng khớp, nêu cả hai và nêu phép đo nào phân biệt được chúng (ví dụ: số điểm trong hộp ở frame lân cận, tốc độ track, số track khác cùng lỗi trong các frame đó). Kết luận “chưa đủ chứng cứ” kèm đề xuất phép đo tiếp theo là hợp lệ.</div>
 </section>
 

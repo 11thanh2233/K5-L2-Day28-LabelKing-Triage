@@ -34,6 +34,10 @@ Sau buổi này, bạn làm được:
 - Tách lỗi mô hình khỏi lỗi nhãn, cảm biến và quy trình bằng bằng chứng có số.
 - Sửa nhãn theo bằng chứng, không sửa cho khớp mô hình.
 
+<p align="center"><img src="docs/images/quy-trinh-triage.svg" alt="Sáu bước của buổi lab, từ thẻ báo cáo đến quyết định, kèm tệp nộp ở mỗi bước" width="760"></p>
+
+Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA nên không có ảnh chụp. Lab đầy đủ có thêm hình sáu loại episode và hình dạng thường gặp theo nguyên nhân gốc.
+
 ## Bắt đầu ở đây
 
 | Bạn muốn làm gì? | Mở gì trước? | Bạn làm ra gì? |
@@ -98,6 +102,12 @@ gantt
 | `python -m evalkit --sample MA_NHOM` | Ghi `ket-qua/sample40.json` | Mẫu cố định theo mã nhóm |
 | `error_triage.html` | Thẻ báo cáo, bản đồ nhiệt episode, mẫu 40 episode, trình xem BEV, gán nguyên nhân, bảng sửa nhãn | Mẫu 40 episode; 30 thao tác sửa |
 | `templates/` | Khuôn cho mọi tệp nộp | Chép sang `ket-qua/` rồi điền |
+
+<p align="center"><img src="docs/images/giao-dien-error-triage.svg" alt="Thẻ 3 của error_triage.html với 8 chú thích đánh số" width="760"></p>
+
+Thẻ 3 của `error_triage.html`: chọn episode ở cột trái, xem BEV và đồ thị số điểm, gán nguyên nhân gốc, ghi bằng chứng có số. Mã episode trong hình là giả.
+
+<p align="center"><img src="docs/images/sau-loai-episode.svg" alt="Sáu loại episode lỗi và quy tắc gộp frame thành episode" width="760"></p>
 
 Ghi chú của `error_triage.html` lưu trong trình duyệt (localStorage) theo mã nhóm. Xuất `triage.json` thường xuyên; xóa dữ liệu trình duyệt là mất ghi chú.
 
