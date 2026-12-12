@@ -22,3 +22,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
+
+# Public PandaSet CVAT captures for the README (no VinFast data)
+!docs/images/cvat/*.png

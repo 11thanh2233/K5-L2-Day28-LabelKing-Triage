@@ -53,13 +53,15 @@ Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA 
 
 ## Hướng dẫn bằng hình · Thử nhìn trước khi mở lời giải
 
-Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode, mở episode trong công cụ, rồi đọc hình dạng lỗi trên bản đồ nhiệt. Mọi hình là sơ đồ tự tạo, số track và mã episode đều giả.
+Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode, mở episode trong công cụ, rồi đọc hình dạng lỗi trên bản đồ nhiệt. Hình A là ảnh chụp CVAT thật trên dữ liệu công khai PandaSet, với sáu lỗi được cấy vào bản v2. Hình B và C là sơ đồ tự tạo, số track và mã episode đều giả. Không hình nào dùng dữ liệu VinFast.
 
 ### A · Sáu loại episode lỗi
 
-![Sáu ô sơ đồ nhìn từ trên xuống: miss, fp, id, cls, yaw, size. Dưới cùng là dải frame minh họa cách gộp frame lỗi thành episode.](docs/images/sau-loai-episode.svg)
+![Ảnh chụp CVAT 3D nhìn từ trên xuống một cảnh đường phố PandaSet. Bên trái là toàn cảnh với sáu vòng số vàng. Bên phải là sáu ô phóng to: miss, fp, id (hai frame liền nhau), cls (hai thẻ thuộc tính), yaw và size.](docs/images/cvat/sau-loai-loi-pandaset.png)
 
-Hộp viền liền là **nhãn**, hộp viền đứt là **dự đoán v2**, chấm xanh là điểm LiDAR. `miss` và `fp` là hai phía của cùng một lần khớp hỏng. Bốn loại còn lại (`id`, `cls`, `yaw`, `size`) xảy ra khi hai hộp đã khớp vị trí nhưng sai thuộc tính. Các frame lỗi cùng track, cùng loại được gộp thành một episode nếu khoảng trống giữa chúng không quá 2 frame.
+Hộp xanh lá là **nhãn**, hộp đỏ là **dự đoán v2**, chấm trắng là điểm LiDAR, vạch đỏ ngắn chỉ hướng đầu xe. Sơ đồ cách gộp frame thành episode nằm ở [sau-loai-episode.svg](docs/images/sau-loai-episode.svg). Nguồn và giấy phép dữ liệu ghi ở [docs/images/cvat/NGUON-ANH.md](docs/images/cvat/NGUON-ANH.md).
+
+`miss` và `fp` là hai phía của cùng một lần khớp hỏng. Bốn loại còn lại (`id`, `cls`, `yaw`, `size`) xảy ra khi hai hộp đã khớp vị trí nhưng sai thuộc tính. Các frame lỗi cùng track, cùng loại được gộp thành một episode nếu khoảng trống giữa chúng không quá 2 frame.
 
 **Thử nhìn:** Track L7 có lỗi `miss` ở frame 20, 21 và 24. Đó là mấy episode? Nếu frame cuối là 25 thì sao?
 
