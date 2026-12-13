@@ -18,23 +18,65 @@ SEQS = [f"sequence_0{i}" for i in range(1, 6)]
 BOX_COLS = ("x", "y", "z", "l", "w", "h", "yaw")
 
 
-# ---------------------------------------------------------------- đọc dữ liệu
+SEQUENCE_INPUT_FILES = ("labels.csv", "predictions.csv", "predictions_v1.csv", "support.csv", "ego.json")
+PACK_REQUIRED_FILES = {Path("model_report.json"), Path("triage_data.js")} | {
+    Path(seq) / name for seq in SEQS for name in (*SEQUENCE_INPUT_FILES, "bev_points.js")
+}
+PACK_OPTIONAL_FILES = {Path(seq) / "bev_points.json" for seq in SEQS}
+
+
 def find_pack(pack=None) -> Path:
-    """Tìm thư mục student_pack: tham số, biến D28_PACK, rồi vài vị trí quen thuộc."""
+    """Tìm gói từ đường dẫn đã chỉ định hoặc các vị trí mặc định."""
     here = Path(__file__).resolve().parent.parent
-    cands = [pack, os.environ.get("D28_PACK"), "student_pack", here / "student_pack",
-             here.parent / "student_pack", here / "data" / "student_pack"]
-    for c in cands:
-        if c and (Path(c) / "model_report.json").exists():
-            return Path(c).resolve()
+    explicit = pack if pack is not None else os.environ.get("D28_PACK")
+    candidates = [Path(explicit)] if explicit is not None else [
+        Path("student_pack"), here / "student_pack", here.parent / "student_pack", here / "data" / "student_pack",
+    ]
+    for candidate in candidates:
+        if any((candidate / seq / "ego.json").is_file() for seq in SEQS):
+            return candidate.resolve()
+    hint = explicit if explicit is not None else "student_pack/"
     raise FileNotFoundError(
-        "Không thấy student_pack/ (cần có model_report.json). Giải nén gói coach phát vào thư mục repo, "
-        "hoặc chỉ đường dẫn bằng --pack ĐƯỜNG_DẪN hay biến môi trường D28_PACK.")
+        f"Không thấy dữ liệu sequence trong {hint}. "
+        "Giải nén gói coach phát hoặc chỉ đường dẫn bằng --pack hay D28_PACK."
+    )
+
+
+def pack_files(pack: Path) -> set[Path]:
+    """Kiểm danh sách tệp thực sự được phát và trả các đường dẫn tương đối."""
+    if not pack.is_dir():
+        raise ValueError(f"không thấy thư mục student_pack tại {pack}")
+    allowed = PACK_REQUIRED_FILES | PACK_OPTIONAL_FILES
+    directories = {Path(seq) for seq in SEQS}
+    files, extra = set(), set()
+    for entry in pack.rglob("*"):
+        rel = entry.relative_to(pack)
+        if entry.is_symlink() or (rel not in allowed and rel not in directories and entry.name != ".DS_Store"):
+            extra.add(rel)
+        elif rel in allowed and entry.is_file():
+            files.add(rel)
+        elif rel in directories and not entry.is_dir():
+            extra.add(rel)
+    missing = PACK_REQUIRED_FILES - files
+    problems = []
+    if missing:
+        problems.append("thiếu " + ", ".join(p.as_posix() for p in sorted(missing)))
+    if extra:
+        problems.append("tệp hoặc thư mục lạ " + ", ".join(p.as_posix() for p in sorted(extra)))
+    if problems:
+        raise ValueError("Gói student_pack " + ". ".join(problems))
+    return files
 
 
 def _table(path: Path, idcol: str, with_score: bool):
     with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        needed = {"frame", "timestamp", idcol, *BOX_COLS, "cls"}
+        if with_score:
+            needed.add("score")
+        if not needed <= set(reader.fieldnames or ()):
+            raise ValueError(f"{path.name}: thiếu cột bắt buộc")
+        rows = list(reader)
     t = {
         "frame": np.array([int(r["frame"]) for r in rows], int),
         "ts": np.array([int(r["timestamp"]) for r in rows], np.int64),
@@ -62,7 +104,10 @@ def load_seq(seq: str, pack=None, v1: bool = False) -> dict:
     pred_file = "predictions_v1.csv" if v1 else "predictions.csv"
     support = {}
     with open(root / "support.csv", newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        if not {"src", "frame", "id", "n_points", "dist"} <= set(reader.fieldnames or ()):
+            raise ValueError("support.csv: thiếu cột bắt buộc")
+        for r in reader:
             support[(r["src"], int(r["frame"]), int(r["id"]))] = (int(r["n_points"]), float(r["dist"]))
     return {
         "name": seq,

@@ -87,7 +87,7 @@
     <li>Cắt chỉ số theo lát (khoảng cách, class, số điểm LiDAR, vị trí trong sequence) và đọc đúng tử số, mẫu số.</li>
     <li>Làm việc theo <b>episode lỗi</b> thay cho từng frame lỗi: một episode là (track × loại lỗi × khoảng frame).</li>
     <li>Gán nguyên nhân gốc <code>LBL</code> (nhãn) / <code>MDL</code> (mô hình) / <code>SNS</code> (cảm biến) / <code>PRC</code> (quy trình) kèm bằng chứng số liệu.</li>
-    <li>Sửa nhãn có bằng chứng từ LiDAR/camera, không sửa cho khớp dự đoán của mô hình.</li>
+    <li>Sửa nhãn có bằng chứng từ LiDAR, không sửa cho khớp dự đoán của mô hình.</li>
     <li>Quyết định Release / Hold / Rework kèm điều kiện, và bảo vệ quyết định trước đội mô hình.</li>
   </ol>
   <figure><img src="images/quy-trinh-triage.svg" alt="Sáu bước của buổi lab, từ thẻ báo cáo đến quyết định, kèm tệp nộp ở mỗi bước" loading="lazy"><figcaption>Hình 1. Quy trình 180 phút và tệp nhóm nộp ở mỗi bước. Sơ đồ minh họa, không chứa dữ liệu thật.</figcaption></figure>
@@ -116,7 +116,7 @@
     <li>Sequence 02–05 có <b>khoảng đứt</b> dữ liệu (<code>ego.json</code>: giá trị <code>null</code>).</li>
     <li>Lớp <code>cls</code> là số nguyên 1–5 theo hướng dẫn cuboid Ngày 24.</li>
     <li><code>support.csv</code> có cột <code>src</code> phân biệt nguồn của dòng (nhãn hay dự đoán); đọc tiêu đề tệp để biết giá trị.</li>
-    <li>Gói <b>không có ảnh camera</b>. Bằng chứng “LiDAR/camera” trong đề hôm nay nghĩa là điểm LiDAR: số điểm trong hộp (<code>support.csv</code>), khoảng cách, và trình xem BEV trong <code>error_triage.html</code>.</li>
+    <li>Dùng số điểm LiDAR trong hộp từ <code>support.csv</code>, khoảng cách và trình xem BEV trong <code>error_triage.html</code>.</li>
   </ul>
   <h3>2.2 Công cụ</h3>
   <table>
@@ -144,19 +144,20 @@
 </section>
 
 <section class="part" id="lich"><h2><span class="n">3</span>Lịch Lab 180 phút</h2>
-  <p>Buổi 4 giờ gồm 1 giờ lý thuyết và 3 giờ lab (180 phút). Phần lab có 45 phút cuối dành cho trình bày, nên thời gian làm việc là <b>135 phút</b>.</p>
+  <p>Buổi 4 giờ gồm 1 giờ lý thuyết và 3 giờ lab (180 phút). Dùng <b>135 phút</b> đầu để làm bài, 40 phút để trình bày và chất vấn, rồi 5 phút để làm exit ticket.</p>
   <div class="bar">
-    <span class="c1" style="flex:10">10</span><span class="c2" style="flex:20">20</span><span class="c3" style="flex:15">15</span><span class="c4" style="flex:45">45</span><span class="c5" style="flex:20">20</span><span class="c1" style="flex:25">25</span><span class="c6" style="flex:45">Trình bày 45</span>
+    <span class="c1" style="flex:10">10</span><span class="c2" style="flex:20">20</span><span class="c3" style="flex:15">15</span><span class="c4" style="flex:45">45</span><span class="c5" style="flex:20">20</span><span class="c1" style="flex:25">25</span><span class="c6" style="flex:40">Trình bày 40</span><span class="c1" style="flex:5" title="Exit ticket · 5 phút">5</span>
   </div>
   <table>
     <tr><th style="width:90px">Phút</th><th>Nội dung</th><th>Sản phẩm</th></tr>
-    <tr><td>0–10</td><td>Chia vai; mở <code>error_triage.html</code>; chạy <code>evalkit</code> để chắc chắn dữ liệu đọc được</td><td><code>team.md</code></td></tr>
+    <tr><td>0–10</td><td>Chia vai; mở <code>error_triage.html</code>; chạy <code>evalkit</code> để chắc chắn dữ liệu đọc được</td><td><code>TEAM.md</code></td></tr>
     <tr><td>10–30</td><td><b>Tái lập số liệu</b> của đội mô hình theo từng sequence, cho cả v1 và v2; ghi số của đội mô hình, số của nhóm và giải thích mọi chênh lệch</td><td><code>metrics_repro.md</code></td></tr>
     <tr><td>30–45</td><td><b>Cắt lát</b>: dải khoảng cách, class, số điểm LiDAR, vị trí trong sequence và gần khoảng đứt dữ liệu; mọi tỉ lệ có tử số và mẫu số</td><td><code>slices.md</code></td></tr>
     <tr><td>45–90</td><td><b>Phân loại</b> mẫu 40 episode: gán nguyên nhân gốc kèm bằng chứng có số</td><td><code>triage.json</code> (và <code>sample40.json</code>)</td></tr>
     <tr><td>90–110</td><td><b>Sửa nhãn</b> có bằng chứng, tối đa 30 thao tác; nộp một lần</td><td><code>fixes.csv</code></td></tr>
-    <tr><td>110–135</td><td><b>Báo cáo một trang</b> gửi đội mô hình, chỉ số có trọng số mức độ nghiêm trọng, quyết định Release / Hold / Rework</td><td><code>report.md</code>, <code>decision.md</code>, <code>present.pdf</code></td></tr>
-    <tr><td>135–180</td><td>Trình bày và chất vấn chéo (mục 10)</td><td>Exit ticket (phút 180)</td></tr>
+    <tr><td>110–135</td><td><b>Báo cáo một trang</b> gửi đội mô hình, chỉ số có trọng số mức độ nghiêm trọng, quyết định Release / Hold / Rework</td><td><code>report/team/group_report.md</code>, <code>decision.md</code>, <code>present.pdf</code></td></tr>
+    <tr><td>135–175</td><td>Trình bày và chất vấn chéo (mục 10)</td><td>Trình bày bằng <code>present.pdf</code></td></tr>
+    <tr><td>175–180</td><td>Từng thành viên làm và gửi exit ticket (mục 11)</td><td>3 câu trả lời cá nhân</td></tr>
   </table>
 </section>
 
@@ -165,11 +166,11 @@
     <tr><th>Vai</th><th>Phụ trách</th></tr>
     <tr><td>Trưởng đánh giá</td><td>Chốt giao thức đo (IoU, cách khớp, cách tính từng chỉ số); giữ <code>metrics_repro.md</code> và <code>slices.md</code></td></tr>
     <tr><td>Trưởng phân loại</td><td>Giữ <code>triage.json</code>; bảo đảm mọi nguyên nhân gốc có bằng chứng chứa ít nhất một con số</td></tr>
-    <tr><td>Trưởng sửa nhãn</td><td>Giữ <code>fixes.csv</code>; mỗi thao tác sửa có bằng chứng LiDAR/camera ghi kèm</td></tr>
-    <tr><td>Trưởng báo cáo</td><td>Viết <code>report.md</code>, <code>decision.md</code>; chịu trách nhiệm cuối cùng về quyết định</td></tr>
+    <tr><td>Trưởng sửa nhãn</td><td>Giữ <code>fixes.csv</code>; mỗi thao tác sửa có bằng chứng LiDAR ghi kèm</td></tr>
+    <tr><td>Trưởng báo cáo</td><td>Viết <code>report/team/group_report.md</code>, <code>decision.md</code>; chịu trách nhiệm cuối cùng về quyết định</td></tr>
     <tr><td>Điều phối</td><td>Giữ thời gian từng bước, tên tệp nộp, thứ tự trình bày (nhóm 4 người kiêm vai này với trưởng sửa nhãn)</td></tr>
   </table>
-  <p>Mỗi bước có một người dẫn dắt khác nhau; không ai dẫn dắt hai bước liên tiếp.</p>
+  <p>Trưởng đánh giá dẫn cả T2 và T3. Nhóm 5 người có Điều phối riêng. Nhóm 4 người giao Trưởng sửa nhãn kiêm Điều phối.</p>
 </section>
 
 <section class="part" id="nhiem-vu"><h2><span class="n">5</span>Nhiệm vụ chi tiết</h2>
@@ -178,13 +179,13 @@
   <ul>
     <li>Mở <code>error_triage.html</code>; xem thẻ báo cáo của đội mô hình và bản đồ nhiệt episode của một sequence.</li>
     <li>Chạy <code>python -m evalkit --metrics sequence_01</code> để chắc chắn đường dẫn dữ liệu đúng.</li>
-    <li>Ghi vai và mã nhóm vào <code>team.md</code>.</li>
+    <li>Ghi vai và mã nhóm vào <code>TEAM.md</code>.</li>
   </ul>
 
   <h3>T2 · Tái lập số liệu (10–30′)</h3>
   <ul>
-    <li>Với từng sequence và cho cả v1 lẫn v2, chạy <code>python -m evalkit --metrics sequence_0N [--v1]</code>; gộp năm sequence theo đúng giao thức đã công bố (BEV IoU ≥ 0,3, khớp tham lam theo IoU, không xét class).</li>
-    <li>Ghi vào <code>metrics_repro.md</code> bảng: chỉ số, số của đội mô hình, số của nhóm, chênh lệch. Với recall, precision, ID switch, fragmentation: nêu tử số và mẫu số.</li>
+    <li>Với từng sequence và cho cả v1 lẫn v2, chạy <code>python -m evalkit --metrics all --v1</code> và <code>python -m evalkit --metrics all</code>; gộp năm sequence theo đúng giao thức đã công bố (BEV IoU ≥ 0,3, khớp tham lam theo IoU, không xét class).</li>
+    <li>Ghi vào <code>metrics_repro.md</code> bảng: chỉ số, số của đội mô hình, số của nhóm, chênh lệch. Ghi tử số và mẫu số cho recall và precision. IDSW và Frag là số đếm. IDSW đếm lần đổi ID dự đoán giữa hai lần khớp của cùng track nhãn. Frag cộng số đoạn khớp liên tiếp trừ một trên mỗi track có ít nhất một lần khớp.</li>
     <li>Nếu có chênh lệch, <b>giải thích nguyên nhân</b> (cách gộp, cách đếm, ngưỡng, thứ tự khớp) và thử lại bằng cách thay đổi đúng một yếu tố. Chênh lệch không giải thích được cũng phải được ghi rõ.</li>
     <li>Thử <code>--iou</code> khác 0,3 để xem kết luận có nhạy với ngưỡng hay không.</li>
   </ul>
@@ -195,21 +196,35 @@
     <li>Mỗi lát ghi vào <code>slices.md</code> với <b>tử số và mẫu số</b>, cho cả v1 và v2. Chỉ ra lát nào làm thay đổi bức tranh chung và lát nào không.</li>
     <li>Phân tích theo thời gian: lỗi tập trung ở đoạn nào của sequence? Có đoạn nào nhiều track cùng lỗi trong cùng các frame không?</li>
   </ul>
+  <p>Ví dụ tính recall của hộp nhãn cách xe dưới 10 m trong <code>sequence_01</code>. Chạy Python từ gốc repo. Dùng cùng tập hộp nhãn cho hai phiên bản.</p>
+<pre><code>import numpy as np
+from evalkit import load_seq, match_all
+
+for v1 in (True, False):
+    seq = load_seq("sequence_01", v1=v1)
+    boxes = seq["labels"]["box"]
+    near = np.hypot(boxes[:, 0], boxes[:, 1]) &lt; 10
+    matched = match_all(seq)["lab_match"] &gt;= 0
+    numerator = int((near &amp; matched).sum())
+    denominator = int(near.sum())
+    version = "v1" if v1 else "v2"
+    print(version, f"{numerator}/{denominator}" if denominator else "không có hộp trong lát")</code></pre>
+  <p>Để cắt theo số điểm, dùng dòng <code>src=label</code> và cột <code>n_points</code> trong <code>support.csv</code>. Ghép theo frame và ID nhãn.</p>
 
   <h3>T4 · Phân loại mẫu 40 episode (45–90′)</h3>
   <ul>
-    <li>Chạy <code>python -m evalkit --sample MA_NHOM</code> hoặc dùng cùng chức năng trong <code>error_triage.html</code>; hai cách cho cùng một mẫu. Mẫu gồm 40 episode: tối đa 24 episode thuộc loại <code>id</code>, <code>cls</code>, <code>yaw</code>, <code>size</code> (nếu có đủ) và phần còn lại là các episode <code>miss</code>/<code>fp</code> dài.</li>
+    <li>Chạy <code>python -m evalkit --sample MA_NHOM</code> hoặc dùng cùng chức năng trong <code>error_triage.html</code>; hai cách cho cùng một mẫu. Mẫu ưu tiên tối đa 24 episode loại <code>id</code>, <code>cls</code>, <code>yaw</code>, <code>size</code>, sau đó ưu tiên các episode <code>miss</code>/<code>fp</code> dài từ 3 frame. Công cụ lấy thêm từ phần còn lại nếu cần đủ 40.</li>
     <li>Với mỗi episode, xem bằng chứng trong công cụ: số điểm LiDAR trung vị và nhỏ nhất, khoảng cách, tốc độ của track nhãn, có gần khoảng đứt dữ liệu không, class, điểm tin cậy (score), số episode khác trong cùng các frame; xem trình xem BEV và đồ thị số điểm trong hộp.</li>
     <li>Gán <code>root_cause</code> ∈ {<code>LBL</code>, <code>MDL</code>, <code>SNS</code>, <code>PRC</code>}. <b>Bằng chứng là bắt buộc</b> và phải chứa ít nhất một con số. Nút “Chèn số liệu” (Insert numbers) điền sẵn các số đo của episode vào ô bằng chứng; hãy sửa lại thành câu có lập luận.</li>
-    <li>Khi hai giả thuyết cùng giải thích được dữ liệu, nêu cả hai và nêu phép đo nào sẽ phân biệt chúng.</li>
-    <li>Xuất <code>triage.json</code> (và <code>sample40.json</code>) bằng nút xuất của công cụ.</li>
+    <li>Khi chưa đủ chứng cứ, chọn mã tạm và ghi con số đã đo, giả thuyết còn lại cùng phép đo để phân biệt. Bộ chấm tự động so mã đã chọn với mã tham chiếu. Coach đọc riêng phần lập luận.</li>
+    <li>Chia mẫu cho các thành viên. Trưởng phân loại nhập từng tệp <code>triage.json</code> vào bản của nhóm. Công cụ giữ mục đã nhập và liệt kê xung đột để nhóm xử lý. Kiểm đủ 40 mục có mã và bằng chứng có số, xuất <code>triage.json</code> cùng <code>sample40.json</code>, rồi gửi qua kênh nội bộ đã công bố.</li>
   </ul>
-  <figure><img src="images/cvat/giao-dien-error-triage-that.png" alt="Giao diện thẻ 3 của error_triage.html với 8 chú thích đánh số" loading="lazy"><figcaption>Hình 3. Thẻ 3 của <code>error_triage.html</code>: chọn episode, xem BEV và đồ thị số điểm, gán nguyên nhân, ghi bằng chứng. Ảnh chụp trên gói minh họa dựng từ PandaSet, lỗi được cấy có chủ đích.</figcaption></figure>
+  <figure><img src="images/cvat/giao-dien-error-triage-that.png" alt="Giao diện thẻ 3 của error_triage.html với 8 chú thích đánh số" loading="lazy"><figcaption>Hình 3. Thẻ 3 của <code>error_triage.html</code> cho phép chọn episode, xem BEV và đồ thị số điểm, gán nguyên nhân và ghi bằng chứng. Ảnh chụp trên gói minh họa PandaSet có lỗi được cấy có chủ đích.</figcaption></figure>
   <div class="box"><b class="t">Tránh một lỗi phổ biến</b> Không gán cả nhóm episode cùng loại cho cùng một nguyên nhân chỉ vì chúng cùng loại. Bảng ở mục 6 là gợi ý về hình dạng episode, <b>không phải đáp án</b>; số liệu của từng episode quyết định.</div>
 
   <h3>T5 · Sửa nhãn có bằng chứng (90–110′)</h3>
   <ul>
-    <li>Từ kết quả phân loại, chọn các lỗi nhãn mà bằng chứng LiDAR/camera cho thấy rõ. Dùng bảng sửa nhãn trong <code>error_triage.html</code>; tối đa <b>30 thao tác</b>; xuất <code>fixes.csv</code>.</li>
+    <li>Từ kết quả phân loại, chọn các lỗi nhãn mà bằng chứng LiDAR cho thấy rõ. Dùng bảng sửa nhãn trong <code>error_triage.html</code>; tối đa <b>30 thao tác</b>; xuất <code>fixes.csv</code>.</li>
     <li>Các thao tác có sẵn:</li>
   </ul>
   <table>
@@ -222,22 +237,23 @@
     <tr><td><code>split</code></td><td>seq, track, frame</td><td><code>a1=frame</code></td></tr>
   </table>
   <ul>
-    <li>Sửa nhãn phải dựa trên điểm LiDAR hoặc ảnh, <b>không</b> dựa trên việc làm nhãn khớp với dự đoán của mô hình (xem mục 9). Mỗi thao tác nên có dòng giải thích trong <code>report.md</code>.</li>
+    <li>Dùng điểm LiDAR để kiểm căn cứ sửa nhãn (mục 9). Mỗi thao tác nên có dòng giải thích trong <code>report/team/group_report.md</code>.</li>
     <li>Nộp <code>fixes.csv</code> <b>một lần</b> vào phút 110. Coach chấm một lần và chỉ trả về điểm tổng hợp về chất lượng nhãn; không trả vị trí hay danh sách lỗi.</li>
-    <li>Lỗi nhãn mà các thao tác trên không sửa được thì ghi thành khuyến nghị trong <code>report.md</code>.</li>
+    <li>Kiểm các dòng trong bảng từ trên xuống trước khi xuất. Dòng hợp lệ được áp vào trạng thái kiểm của các dòng sau. Khi đổi thứ tự, thêm hoặc xóa dòng, kiểm lại ID mới sau thao tác tách và sửa mọi dòng còn báo lỗi.</li>
+    <li>Lỗi nhãn mà các thao tác trên không sửa được thì ghi thành khuyến nghị trong <code>report/team/group_report.md</code>.</li>
   </ul>
 
   <h3>T6 · Báo cáo và quyết định (110–135′)</h3>
   <ul>
-    <li><code>report.md</code> một trang gửi đội mô hình. Mỗi phát hiện gồm: nguyên nhân gốc, bằng chứng (có số), khuyến nghị.</li>
-    <li>Nêu <b>phần suy giảm từ v1 sang v2 quy cho mô hình</b> và <b>phần khoảng cách còn lại do nhãn, cảm biến, quy trình</b>; nêu cách tính của nhóm.</li>
+    <li><code>report/team/group_report.md</code> một trang gửi đội mô hình. Mỗi phát hiện gồm: nguyên nhân gốc, bằng chứng (có số), khuyến nghị.</li>
+    <li>Báo chênh lệch recall v1 → v2 theo điểm phần trăm và đếm nguyên nhân trong mẫu v2. Muốn quy một phần chênh lệch cho từng nguyên nhân, so cùng hộp và frame giữa hai bản, giải thích cách xử lý mẫu ưu tiên loại lỗi và nêu giả định. Nếu dữ liệu chỉ đủ mô tả mẫu v2, ghi rõ giới hạn đó.</li>
     <li>Xếp ưu tiên các việc cần làm.</li>
-    <li><b>Chỉ số có trọng số mức độ nghiêm trọng</b> (dạng khái niệm): nêu trọng số theo loại lỗi và theo class. Ví dụ: bỏ sót người đi bộ hoặc xe hai bánh nhỏ (class 4–5) và ID switch của xe cần nặng hơn việc bỏ sót một xe con ở xa. Nhóm tự chọn trọng số, <b>ghi rõ trọng số</b> và tính lại ít nhất recall có trọng số cho v1 và v2.</li>
+    <li><b>Recall có trọng số theo class.</b> Chọn trọng số dương theo class của hộp nhãn, chẳng hạn 2 cho class 4–5 và 1 cho các class còn lại. Dùng cùng trọng số và cách khớp cho v1 và v2. Chia tổng trọng số của hộp nhãn đã khớp cho tổng trọng số của mọi hộp nhãn. Ví dụ, nếu v2 khớp 8/10 hộp trọng số 1 và 3/5 hộp trọng số 2, recall có trọng số là (8 × 1 + 3 × 2) / (10 × 1 + 5 × 2) = 14/20 = 70%. Hãy so kết quả với recall thường. Báo IDSW riêng theo số lần đổi ID.</li>
     <li><code>decision.md</code>: Release / Hold / Rework, mỗi quyết định có điều kiện và lý do bằng số liệu. Hold là lựa chọn bảo thủ hợp lệ khi chưa đủ chứng cứ.</li>
   </ul>
 
-  <h3>T7 · Trình bày (135–180′)</h3>
-  <p>Xem mục 10.</p>
+  <h3>T7 · Trình bày và exit ticket (135–180′)</h3>
+  <p>Trình bày và chất vấn trong phút 135–175 theo mục 10. Dùng 5 phút cuối làm và gửi exit ticket theo mục 11.</p>
 </section>
 
 <section class="part" id="chu-ky"><h2><span class="n">6</span>Hình dạng episode và mã nguyên nhân</h2>
@@ -257,19 +273,19 @@
     <tr><td>Nhiều episode đồng thời trên nhiều track trong cùng các frame, gần khoảng đứt dữ liệu, hoặc frame nhãn bị lệch</td><td><code>PRC</code></td></tr>
     <tr><td>Một track có kích thước trôi, hướng lật hoặc class sai suốt cả track</td><td><code>LBL</code></td></tr>
   </table>
-  <figure><img src="images/cvat/hinh-dang-nguyen-nhan-that.png" alt="Bốn hình dạng thường gặp trên bản đồ nhiệt episode ứng với PRC, LBL, MDL, SNS" loading="lazy"><figcaption>Hình 4. Hình dạng thường gặp trên bản đồ nhiệt. Đây là gợi ý để đặt giả thuyết, không phải đáp án; số liệu của từng episode quyết định.</figcaption></figure>
-  <div class="box"><b class="t">Quy tắc bằng chứng</b> Luôn có con số. Khi hai giả thuyết cùng khớp, nêu cả hai và nêu phép đo nào phân biệt được chúng (ví dụ: số điểm trong hộp ở frame lân cận, tốc độ track, số track khác cùng lỗi trong các frame đó). Kết luận “chưa đủ chứng cứ” kèm đề xuất phép đo tiếp theo là hợp lệ.</div>
+  <figure><img src="images/cvat/hinh-dang-nguyen-nhan-that.png" alt="Bốn hình dạng trên bản đồ nhiệt episode ứng với PRC, LBL, MDL, SNS" loading="lazy"><figcaption>Hình 4. Dùng hình dạng trên bản đồ nhiệt để đặt giả thuyết. Dùng số liệu của từng episode để chọn mã.</figcaption></figure>
+  <div class="box"><b class="t">Quy tắc bằng chứng</b> Luôn có con số. Khi hai giả thuyết cùng khớp, nêu cả hai và nêu phép đo nào phân biệt được chúng (ví dụ: số điểm trong hộp ở frame lân cận, tốc độ track, số track khác cùng lỗi trong các frame đó). Khi chưa đủ chứng cứ, ghi mã tạm và đề xuất phép đo tiếp theo trong bằng chứng.</div>
 </section>
 
 <section class="part" id="san-pham"><h2><span class="n">7</span>Sản phẩm nộp &amp; khuôn mẫu</h2>
   <table>
     <tr><th>File</th><th>Nộp lúc</th><th>Nội dung</th></tr>
-    <tr><td><code>team.md</code></td><td>Phút 10</td><td>Thành viên, vai trò, mã nhóm</td></tr>
+    <tr><td><code>TEAM.md</code></td><td>Phút 10</td><td>Thành viên, vai trò, mã nhóm</td></tr>
     <tr><td><code>metrics_repro.md</code></td><td>Phút 30</td><td>Số liệu tái lập v1 và v2, so với số công bố</td></tr>
     <tr><td><code>slices.md</code></td><td>Phút 45</td><td>Các lát có tử số và mẫu số</td></tr>
     <tr><td><code>triage.json</code> (và <code>sample40.json</code>)</td><td>Phút 90</td><td>Nguyên nhân gốc và bằng chứng cho mẫu 40 episode</td></tr>
     <tr><td><code>fixes.csv</code></td><td>Phút 110 (nộp một lần)</td><td>Tối đa 30 thao tác sửa nhãn</td></tr>
-    <tr><td><code>report.md</code>, <code>decision.md</code></td><td>Phút 135</td><td>Báo cáo một trang; quyết định Release / Hold / Rework</td></tr>
+    <tr><td><code>report/team/group_report.md</code>, <code>decision.md</code></td><td>Phút 135</td><td>Báo cáo một trang, quyết định Release / Hold / Rework và một báo cáo cá nhân theo <code>SUBMISSION.md</code></td></tr>
     <tr><td><code>present.pdf</code></td><td>Phút 135</td><td>5 slide (xem mục 10); thêm 1 slide nếu làm phần nâng cao</td></tr>
     <tr><td><code>cvat_features.md</code> và mã tính năng (nâng cao, tùy chọn)</td><td>Phút 135</td><td>Danh sách tính năng CVAT cần có; tính năng đã làm kèm hướng dẫn chạy (mục 8.1)</td></tr>
     <tr><td>Exit ticket</td><td>Phút 180</td><td>3 câu (mục 11)</td></tr>
@@ -281,7 +297,7 @@
 |---|---|---|---|---|---|---|
 | Recall | v1 | 83,4% | | | | |
 | Recall | v2 | 79,8% | | | | |
-(tương tự cho precision, ID switch, fragmentation; thêm bảng theo từng sequence)</code></pre>
+(thêm precision và hai số đếm IDSW, Frag. Thêm bảng v1 và v2 theo từng sequence.)</code></pre>
 
   <h3>7.2 Khuôn <code>slices.md</code></h3>
 <pre><code># Các lát — Nhóm &lt;tên&gt;
@@ -304,17 +320,8 @@ set_size,sequence_0N,TID,4.5,1.9,1.6,
 set_yaw,sequence_0N,TID,FRAME,1.57,,</code></pre>
   <p>Giá trị trong ví dụ chỉ minh họa định dạng. Tối đa 30 dòng. Thao tác không có trong danh sách ở T5 không được chấm.</p>
 
-  <h3>7.5 Khuôn <code>report.md</code></h3>
-<pre><code># Báo cáo gửi đội mô hình — Nhóm &lt;tên&gt;
-## Kết luận ngắn (2 câu)
-## Phần suy giảm v1 → v2 quy cho mô hình: ...% (cách tính: ...)
-## Phần khoảng cách còn lại do nhãn / cảm biến / quy trình: LBL ...%, SNS ...%, PRC ...% (cách tính: ...)
-## Phát hiện
-| # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
-|---|---|---|---|---|
-## Chỉ số có trọng số mức độ nghiêm trọng
-Trọng số theo loại lỗi: ...; theo class: ...; recall có trọng số v1 = ..., v2 = ...
-## Quyết định: Release / Hold / Rework — điều kiện: ...</code></pre>
+  <h3>7.5 Khuôn <code>report/team/group_report.md</code></h3>
+<p>Dùng mẫu <code>report/team/group_report.md</code>. Ghi recall gộp và mẫu số của v1/v2, số episode theo nguyên nhân trong mẫu, giới hạn suy luận, căn cứ sửa nhãn và khuyến nghị. Mỗi thành viên sao chép <code>templates/individual_report.md</code> vào <code>report/team/</code> và đặt tên bản sao theo quy định ở <code>SUBMISSION.md</code>.</p>
 
   <h3>7.6 Khuôn <code>decision.md</code></h3>
 <pre><code># Quyết định — Nhóm &lt;tên&gt;
@@ -326,15 +333,15 @@ Trọng số theo loại lỗi: ...; theo class: ...; recall có trọng số v1
 <section class="part" id="cham"><h2><span class="n">8</span>Cách chấm điểm (100 điểm)</h2>
   <table>
     <tr><th>Hạng mục</th><th class="num">Điểm</th><th>Tiêu chí chính</th></tr>
-    <tr><td>Tái lập số liệu</td><td class="num">12</td><td>Số của nhóm khớp hoặc giải thích được chênh lệch với số công bố; v1 và v2; tử số và mẫu số</td></tr>
+    <tr><td>Tái lập số liệu</td><td class="num">12</td><td>So v1 và v2 với số công bố. Ghi tử số, mẫu số cho các tỷ lệ và cách đếm IDSW, Frag.</td></tr>
     <tr><td>Cắt lát và phân tích theo thời gian</td><td class="num">15</td><td>Các lát có tử số và mẫu số; chỉ ra lát làm thay đổi kết luận; phân tích theo vị trí trong sequence và khoảng đứt dữ liệu</td></tr>
     <tr><td>Phân loại nguyên nhân gốc</td><td class="num">30</td><td>Độ chính xác có trọng số theo episode so với nguyên nhân đúng (coach tính) và chất lượng bằng chứng (coach đọc)</td></tr>
-    <tr><td>Sửa nhãn trung thực và mức cải thiện</td><td class="num">15</td><td>Phần chất lượng nhãn được khôi phục; sửa theo bằng chứng, không sửa cho khớp mô hình</td></tr>
-    <tr><td>Chỉ số có trọng số mức độ nghiêm trọng</td><td class="num">8</td><td>Trọng số được nêu rõ và hợp lý; tính đúng; diễn giải đúng</td></tr>
-    <tr><td>Báo cáo và quyết định</td><td class="num">12</td><td>Mỗi phát hiện có nguyên nhân, bằng chứng, khuyến nghị; phân bổ phần suy giảm; quyết định nhất quán với bằng chứng và có điều kiện</td></tr>
+    <tr><td>Sửa nhãn trung thực và mức cải thiện</td><td class="num">15</td><td>Mức cải thiện so với mốc tham chiếu có thể đạt trong 30 thao tác. Coach đọc căn cứ sửa và xác nhận thang điểm trước buổi.</td></tr>
+    <tr><td>Recall có trọng số theo class</td><td class="num">8</td><td>Nêu lý do chọn trọng số. Dùng cùng bộ trọng số cho v1 và v2, ghi tử số và mẫu số có trọng số, rồi so với recall thường. Báo IDSW riêng.</td></tr>
+    <tr><td>Báo cáo và quyết định</td><td class="num">12</td><td>Mỗi phát hiện có nguyên nhân, bằng chứng, khuyến nghị; nêu giới hạn khi quy phần suy giảm recall cho từng nguyên nhân; quyết định nhất quán với bằng chứng và có điều kiện</td></tr>
     <tr><td>Trình bày và exit ticket</td><td class="num">8</td><td>Mạch lạc, trích số liệu, trả lời chất vấn có căn cứ; 3 câu exit ticket</td></tr>
   </table>
-  <p>Cảnh báo quá tin vào một chỉ số duy nhất, bằng chứng không có số, và việc gán nguyên nhân hàng loạt theo loại lỗi đều bị trừ điểm trong hạng mục tương ứng. Kết luận “chưa đủ chứng cứ” được nêu rõ và có đề xuất phép đo tiếp theo không bị trừ điểm.</p>
+  <p>Cảnh báo quá tin vào một chỉ số duy nhất, bằng chứng không có số, và việc gán nguyên nhân hàng loạt theo loại lỗi đều bị trừ điểm trong hạng mục tương ứng. Với mã tạm, coach đọc bằng chứng và phép đo đề xuất. Điểm độ đúng vẫn dựa trên mã đã chọn.</p>
 
   <h3>8.1 Phần nâng cao (điểm cộng, tối đa +10): CVAT cần thêm gì để gán nhãn tốt hơn</h3>
   <p>Ở các buổi trước nhóm gán nhãn trong CVAT. Hôm nay <code>error_triage.html</code> làm được những việc mà CVAT không làm sẵn. Phần nâng cao yêu cầu nhóm biến những gì đã gặp trong bài phân loại thành <b>yêu cầu tính năng cho CVAT</b>, rồi <b>làm thật và trình diễn</b> một tính năng. Phần này không bắt buộc; không làm thì không bị trừ điểm. Việc điểm cộng có làm tổng điểm vượt 100 hay không do coach quyết định trước buổi học và thông báo cho lớp.</p>
@@ -354,7 +361,7 @@ Trọng số theo loại lỗi: ...; theo class: ...; recall có trọng số v1
     <tr><td>Nhật ký bằng chứng</td><td>Bắt buộc nhập bằng chứng (có số) khi ghi kết luận hoặc sửa nhãn; tự đính kèm số điểm LiDAR, khoảng cách</td><td>Kết luận không truy vết được; sửa nhãn cho khớp mô hình</td></tr>
   </table>
   <p><b>Cách làm tính năng (chọn một):</b> script dùng CVAT SDK hoặc CLI đọc và ghi lại annotation; hàm tự động hóa hoặc kiểm tra chạy trước khi đóng job; trang HTML hoặc công cụ riêng đọc đúng xuất bản của CVAT; hoặc mở rộng <code>evalkit</code>. Điều kiện tính điểm phần B: chạy được trên dữ liệu đã giao, có hướng dẫn chạy ≤ 5 dòng và một con số đo hiệu quả (ví dụ số episode tìm được trong sequence thực hành so với đếm tay, hoặc thời gian tiết kiệm).</p>
-  <div class="box warn"><b class="t">Lưu ý về dữ liệu</b> Chỉ dùng dữ liệu đã giao. Không cố tái tạo nhãn chuẩn. Mọi tính năng được nhóm tự tuyên bố (chạy được, tiết kiệm bao nhiêu) phải kèm số liệu hoặc cách kiểm; coach có thể yêu cầu chạy lại tại chỗ.</div>
+  <div class="box warn"><b class="t">Lưu ý về dữ liệu</b> Đặt mã phần nâng cao trong <code>src/tinh-nang/</code>. Chỉ dùng dữ liệu được lớp giao. Mọi tính năng được nhóm tự tuyên bố (đầu vào, đầu ra hoặc thời gian) phải kèm số liệu hoặc cách kiểm; coach có thể yêu cầu chạy lại tại chỗ.</div>
 </section>
 
 <section class="part" id="quy-tac"><h2><span class="n">9</span>Quy tắc</h2>
@@ -363,16 +370,16 @@ Trọng số theo loại lỗi: ...; theo class: ...; recall có trọng số v1
     <li><b>Sửa nhãn phải có căn cứ.</b> Mỗi thao tác sửa dựa trên điểm LiDAR hoặc ảnh. Không sửa nhãn cho khớp với dự đoán của mô hình; coach tính một cờ riêng cho việc này và nó làm giảm điểm hạng mục sửa nhãn.</li>
     <li><b>Chấm lại một lần.</b> <code>fixes.csv</code> được nộp và chấm một lần. Coach chỉ trả về điểm tổng hợp về chất lượng nhãn (trước, sau, phần khôi phục); không trả vị trí hay danh sách lỗi.</li>
     <li>Không có nhãn chuẩn nào được phát. Không cố suy luận bản sạch bằng cách tải dữ liệu từ nguồn khác; nếu phát hiện có nguồn như vậy, báo coach.</li>
-    <li>Chỉ đẩy lên kho của nhóm các tệp số liệu, mã và báo cáo; không chia sẻ gói dữ liệu ra ngoài lớp học.</li>
+    <li>Chỉ stage các tệp được liệt kê trong <code>SUBMISSION.md</code> và xem <code>git diff --cached --name-only</code> trước khi commit.</li>
     <li><b>Dữ liệu VinFast (theo thỏa thuận bảo mật):</b> không chụp, không chia sẻ, không nộp file/ảnh/nhãn VinFast; báo cáo chỉ ghi số tổng hợp. <code>student_pack/</code> đã nằm trong <code>.gitignore</code>; không đưa ảnh chụp màn hình trình xem BEV vào slide hay báo cáo, không tải gói hay số liệu từng hộp lên công cụ AI bên ngoài.</li>
     <li>Công cụ AI chỉ được dùng khi coach cho phép, và chỉ trên số liệu (không đưa ảnh vào). Nếu dùng, ghi lại cách kiểm chứng gợi ý của công cụ.</li>
     <li>Giữ nguyên tên tệp nộp theo mục 7.</li>
   </ul>
 </section>
 
-<section class="part" id="trinh-bay"><h2><span class="n">10</span>Trình bày và chất vấn (45 phút)</h2>
+<section class="part" id="trinh-bay"><h2><span class="n">10</span>Trình bày và chất vấn (40 phút)</h2>
   <ul>
-    <li>Mỗi nhóm trình bày <b>6 phút</b>, sau đó <b>3 phút</b> chất vấn chéo. Nhóm chất vấn đóng vai đội mô hình. Với 5 nhóm: 5 × 9 = 45 phút. Với số nhóm khác, coach chia lại thời lượng.</li>
+    <li>Với 5 nhóm, mỗi nhóm có <b>6 phút</b> trình bày và <b>2 phút</b> chất vấn chéo, tổng cộng 40 phút. Nhóm chất vấn đóng vai đội mô hình. Với số nhóm khác, coach chia lại 40 phút và giữ 5 phút cuối cho exit ticket.</li>
     <li>5 slide (<code>present.pdf</code>): (1) giả thuyết và phương pháp; (2) số liệu tái lập; (3) các lát; (4) kết quả phân loại, kèm bằng chứng; (5) quyết định và điều kiện.</li>
     <li>Nhóm làm phần nâng cao (mục 8.1) thêm slide thứ 6: danh sách tính năng CVAT đề xuất và <b>trình diễn trực tiếp tối đa 2 phút</b> tính năng đã làm; thời gian này nằm trong 6 phút của nhóm.</li>
     <li>Câu hỏi chất vấn phải trích ít nhất một con số trong bài của nhóm được hỏi. “Chưa kiểm” là câu trả lời hợp lệ khi đúng sự thật.</li>
@@ -381,6 +388,7 @@ Trọng số theo loại lỗi: ...; theo class: ...; recall có trọng số v1
 </section>
 
 <section class="part" id="exit"><h2><span class="n">11</span>Exit ticket (3 câu)</h2>
+  <p>Từng thành viên làm và gửi phiếu trong phút 175–180 qua kênh coach đã thông báo.</p>
   <ol>
     <li>Nêu một phép đo cho phép phân biệt lỗi do nhãn với lỗi do mô hình khi cả hai cùng cho ra một episode <code>miss</code>, và giải thích vì sao.</li>
     <li>Vì sao phải dùng episode thay cho từng frame lỗi làm đơn vị phân tích? Nêu một ví dụ trong dữ liệu của nhóm mà đếm theo frame cho kết luận khác với đếm theo episode.</li>

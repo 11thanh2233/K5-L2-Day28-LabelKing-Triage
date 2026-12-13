@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +43,8 @@ def main(argv=None):
     ap.add_argument("--out", default="ket-qua/sample40.json", help="tệp ghi mẫu (với --sample)")
     ap.add_argument("--json", action="store_true", help="in kết quả dạng JSON")
     a = ap.parse_args(argv)
+    if a.sample is not None and not re.fullmatch(r"[A-Za-z0-9_-]{2,24}", a.sample.strip()):
+        ap.error("Mã nhóm cần 2–24 chữ không dấu, số, dấu - hoặc _")
 
     if a.metrics:
         items, rows = [], []

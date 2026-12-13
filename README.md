@@ -10,7 +10,7 @@
 
 <h3 align="center">Đội mô hình báo recall v2 giảm so với v1.<br><em>Bao nhiêu là lỗi mô hình, bao nhiêu là lỗi nhãn, cảm biến hay quy trình?</em></h3>
 
-<p align="center"><a href="docs/lab-day28.html"><b>Mở bài lab đầy đủ (HTML)</b></a></p>
+<p align="center"><b>Bài nhóm · K5 L2–L3 · 4–5 người</b></p>
 
 ---
 
@@ -36,20 +36,20 @@ Sau buổi này, bạn làm được:
 
 <p align="center"><img src="docs/images/quy-trinh-triage.svg" alt="Sáu bước của buổi lab, từ thẻ báo cáo đến quyết định, kèm tệp nộp ở mỗi bước" width="760"></p>
 
-Các hình trong repo là sơ đồ tổng hợp. Dữ liệu thật chịu NDA nên không có ảnh chụp. Xem [hướng dẫn bằng hình](#hướng-dẫn-bằng-hình--thử-nhìn-trước-khi-mở-lời-giải) bên dưới.
+Các ảnh minh họa dùng PandaSet. Gói VinFast chỉ dùng trong buổi lab theo quy định của lớp. Xem [hướng dẫn bằng hình](#hướng-dẫn-bằng-hình--thử-nhìn-trước-khi-mở-lời-giải) bên dưới.
 
 ## Bắt đầu ở đây
 
 | Bạn muốn làm gì? | Mở gì trước? | Bạn làm ra gì? |
 | --- | --- | --- |
-| Hiểu bài và lịch buổi | [docs/lab-day28.html](docs/lab-day28.html) | Biết sáu chặng và mốc nộp |
-| Phân loại episode, sửa nhãn | [error_triage.html](error_triage.html) | `triage.json`, `fixes.csv` |
+| Hiểu bài và lịch buổi | Sau khi clone, mở `docs/lab-day28.html` bằng trình duyệt | Biết sáu chặng và mốc nộp |
+| Phân loại episode, sửa nhãn | Sau khi giải nén gói, mở `error_triage.html` bằng trình duyệt | `triage.json`, `fixes.csv` |
 | Đo lại chỉ số | `python -m evalkit --help` | `metrics_repro.md`, `slices.md` |
 | Theo dõi mốc giờ | [CHECKPOINTS.md](CHECKPOINTS.md) | Tệp trong `ket-qua/` đúng mốc |
-| Chia vai trong nhóm | [TEAM.md](TEAM.md) | `ket-qua/team.md` |
+| Chia vai trong nhóm | [TEAM.md](TEAM.md) | `TEAM.md` |
 | Biết cách chấm | [RUBRIC.md](RUBRIC.md) | — |
 | Giữ đúng quy định dữ liệu | [RULES.md](RULES.md) | Không commit dữ liệu |
-| Nộp bài | [SUBMISSION.md](SUBMISSION.md) | Tag `fixes-d28`, `nop-d28` |
+| Tạo repo và nộp bài | [Bước 0 và quy định nộp](SUBMISSION.md#bước-0--tạo-repo-nhóm) | Tag `fixes-d28`, `nop-d28` |
 
 ## Hướng dẫn bằng hình · Thử nhìn trước khi mở lời giải
 
@@ -61,7 +61,7 @@ Ba hình dưới đây đi theo thứ tự làm việc: nhận ra loại episode
 
 Hộp xanh lá là **nhãn**, hộp đỏ là **dự đoán v2**, chấm trắng là điểm LiDAR, vạch đỏ ngắn chỉ hướng đầu xe. Sơ đồ cách gộp frame thành episode nằm ở [sau-loai-episode.svg](docs/images/sau-loai-episode.svg). Nguồn và giấy phép dữ liệu ghi ở [docs/images/cvat/NGUON-ANH.md](docs/images/cvat/NGUON-ANH.md).
 
-`miss` và `fp` là hai phía của cùng một lần khớp hỏng. Bốn loại còn lại (`id`, `cls`, `yaw`, `size`) xảy ra khi hai hộp đã khớp vị trí nhưng sai thuộc tính. Các frame lỗi cùng track, cùng loại được gộp thành một episode nếu khoảng trống giữa chúng không quá 2 frame.
+`miss` là hộp nhãn không khớp với dự đoán nào. `fp` là hộp dự đoán không khớp với nhãn nào. Một frame có thể có cả hai loại hoặc chỉ có một loại. Với các hộp đã khớp, kiểm tiếp lỗi đổi ID, lệch class, lệch hướng và lệch kích thước (`id`, `cls`, `yaw`, `size`). Các frame lỗi cùng track, cùng loại được gộp thành một episode nếu khoảng trống giữa chúng không quá 2 frame.
 
 **Thử nhìn:** Track L7 có lỗi `miss` ở frame 20, 21 và 24. Đó là mấy episode? Nếu frame cuối là 25 thì sao?
 
@@ -113,8 +113,8 @@ Mỗi dòng là một track (L = nhãn, P = dự đoán), mỗi ô là một fra
 
 ## Chuẩn bị
 
-1. Một thành viên bấm **Use this template → Create a new repository**, chọn **Private**. Không dùng nút Fork: fork của repo public luôn public, mà hồ sơ trong `ket-qua/` có số liệu từng track. Thêm cả nhóm làm collaborator và mời coach của lớp với quyền Read, rồi mỗi người clone repo nhóm.
-2. Cài phụ thuộc (chỉ cần numpy):
+1. Tạo và clone repo nhóm theo [Bước 0](SUBMISSION.md#bước-0--tạo-repo-nhóm). Dùng phương án bảo mật và quyền đọc do Key Coach xác nhận.
+2. Cài Python **3.10 trở lên**. Mở terminal trong repo đã clone rồi cài phụ thuộc. Nếu dùng `py -3.11` trên Windows hoặc `python3` trên macOS/Linux, dùng lệnh đó thay cho `python` ở các bước sau.
 
    ```sh
    python -m pip install -r requirements.txt
@@ -126,7 +126,7 @@ Mỗi dòng là một track (L = nhãn, P = dự đoán), mỗi ô là một fra
    python check_setup.py
    ```
 
-4. Mở `error_triage.html` bằng trình duyệt (bấm đúp là đủ, không cần server). Nhập mã nhóm ở góc trên.
+4. Mở `docs/lab-day28.html` để đọc bài. Mở `error_triage.html` từ thư mục repo và nhập mã nhóm đã ghi trong `TEAM.md`.
 
 ## Lịch 180 phút
 
@@ -140,18 +140,20 @@ gantt
   T4 Phân loại 40 episode     :crit, t4, after t3, 45m
   T5 Sửa nhãn (nộp một lần)   :crit, t5, after t4, 20m
   T6 Báo cáo, quyết định      :t6, after t5, 25m
-  Trình bày, exit ticket      :t7, after t6, 45m
+  Trình bày, chất vấn         :t7, after t6, 40m
+  Exit ticket                :t8, after t7, 5m
 ```
 
-| Phút | Chặng | Nộp trong `ket-qua/` |
+| Phút | Chặng | Sản phẩm |
 | --- | --- | --- |
-| 0–10 | T1 Nhóm, vai trò, mã nhóm | `team.md` |
+| 0–10 | T1 Nhóm, vai trò, mã nhóm | `TEAM.md` |
 | 10–30 | T2 Tái lập số liệu v1 và v2 | `metrics_repro.md` |
 | 30–45 | T3 Cắt lát và phân tích theo thời gian | `slices.md` |
 | 45–90 | T4 Phân loại nguyên nhân gốc cho mẫu 40 episode | `triage.json`, `sample40.json` |
 | 90–110 | T5 Sửa nhãn có bằng chứng, tối đa 30 thao tác | `fixes.csv` (nộp một lần, tag `fixes-d28`) |
-| 110–135 | T6 Báo cáo một trang, quyết định Release / Hold / Rework | `report.md`, `decision.md`, `present.pdf` |
-| 135–180 | Trình bày 6′ + chất vấn 3′ mỗi nhóm | exit ticket |
+| 110–135 | T6 Báo cáo một trang, quyết định Release / Hold / Rework | `report/team/group_report.md` và báo cáo cá nhân, `decision.md`, `present.pdf` |
+| 135–175 | Trình bày 6′ và chất vấn 2′ mỗi nhóm nếu lớp có 5 nhóm | Trình bày bằng `present.pdf` |
+| 175–180 | Từng thành viên làm và gửi exit ticket | 3 câu trả lời cá nhân |
 
 ## Công cụ
 
@@ -161,9 +163,9 @@ gantt
 | `python -m evalkit --episodes sequence_0N [--json]` | Liệt kê episode lỗi và bằng chứng của từng episode | Không giới hạn |
 | `python -m evalkit --sample MA_NHOM` | Ghi `ket-qua/sample40.json` | Mẫu cố định theo mã nhóm |
 | `error_triage.html` | Thẻ báo cáo, bản đồ nhiệt episode, mẫu 40 episode, trình xem BEV, gán nguyên nhân, bảng sửa nhãn | Mẫu 40 episode; 30 thao tác sửa |
-| `templates/` | Khuôn cho mọi tệp nộp | Chép sang `ket-qua/` rồi điền |
+| `templates/` | Mẫu hồ sơ theo từng chặng | Xem [đường dẫn từng tệp nộp](SUBMISSION.md#hồ-sơ-nhóm). Sao chép mẫu báo cáo cá nhân vào `report/team/` |
 
-Ghi chú của `error_triage.html` lưu trong trình duyệt (localStorage) theo mã nhóm. Xuất `triage.json` thường xuyên; xóa dữ liệu trình duyệt là mất ghi chú.
+Ghi chú của `error_triage.html` lưu trong trình duyệt (localStorage) theo mã nhóm. Xuất `triage.json` thường xuyên. Trưởng phân loại nhập từng phần vào bản nhóm và xem cảnh báo trùng trước khi xuất bản cuối.
 
 ## Giao thức đo của đội mô hình
 
@@ -180,9 +182,22 @@ Ghi chú của `error_triage.html` lưu trong trình duyệt (localStorage) theo
 error_triage.html     công cụ phân loại (một tệp, mở bằng trình duyệt)
 evalkit/              đọc gói, IoU BEV, khớp, chỉ số, episode, mẫu 40
 docs/lab-day28.html   bài lab đầy đủ (mục 1–11)
-templates/            khuôn tệp nộp
-ket-qua/              tệp nộp của nhóm
-tests/                kiểm evalkit (python -m pytest -q tests)
+templates/            khuôn tệp chuyên môn
+report/team/          báo cáo nhóm và báo cáo của từng thành viên
+TEAM.md               mã nhóm, thành viên và phân công
+ket-qua/              kết quả từng chặng
+tests/                bộ kiểm thử evalkit
 check_setup.py        kiểm máy và gói dữ liệu
 student_pack/         gói coach phát (không commit)
 ```
+
+Nếu muốn chạy bộ kiểm thử, cài thêm pytest trong cùng môi trường Python rồi chạy từ gốc repo.
+
+```sh
+python -m pip install pytest
+python -m pytest -q tests
+```
+
+## Góp ý bài lab
+
+[Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)

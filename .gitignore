@@ -16,12 +16,22 @@ triage_data.js
 *.jpeg
 !templates/*.csv
 !templates/*.json
-!ket-qua/*.csv
-!ket-qua/*.json
+/ket-qua/*
+!/ket-qua/.gitkeep
+!/ket-qua/metrics_repro.md
+!/ket-qua/slices.md
+!/ket-qua/triage.json
+!/ket-qua/sample40.json
+!/ket-qua/fixes.csv
+!/ket-qua/decision.md
+!/ket-qua/present.pdf
+!/ket-qua/cvat_features.md
 __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
 
 # Public PandaSet CVAT captures for the README (no VinFast data)
-!docs/images/cvat/*.png
+!/docs/images/cvat/sau-loai-loi-pandaset.png
+!/docs/images/cvat/giao-dien-error-triage-that.png
+!/docs/images/cvat/hinh-dang-nguyen-nhan-that.png

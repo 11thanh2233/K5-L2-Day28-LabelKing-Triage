@@ -20,6 +20,18 @@ python -m evalkit --metrics all
 | Frag | v1 | 207 | | | | |
 | Frag | v2 | 225 | | | | |
 
+Recall = TP / số hộp nhãn. Precision = TP / số hộp dự đoán. IDSW và Frag là số đếm sự kiện, ghi số đếm và cách đếm vào cột bằng chứng.
+
+## Theo sequence (v1)
+
+| Sequence | Số hộp nhãn | Số hộp dự đoán | TP | Recall | Precision | IDSW | Frag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| sequence_01 | | | | | | | |
+| sequence_02 | | | | | | | |
+| sequence_03 | | | | | | | |
+| sequence_04 | | | | | | | |
+| sequence_05 | | | | | | | |
+
 ## Theo sequence (v2)
 
 | Sequence | Số hộp nhãn | Số hộp dự đoán | TP | Recall | Precision | IDSW | Frag |

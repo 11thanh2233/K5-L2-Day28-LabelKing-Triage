@@ -110,6 +110,7 @@ kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:12px;
       <label class="small">Nhập fixes.csv <input type="file" id="fixImport" accept=".csv,text/csv"></label>
       <span id="fixInfo" class="small"></span>
     </div>
+    <p class="small mute">Các thao tác được kiểm từ trên xuống. Dòng lỗi không thay đổi track. Khi thêm hoặc bỏ dòng trước một lần tách, kiểm lại ID mới trước khi xuất.</p>
     <table id="fixTable"></table>
   </div>
 </section>
@@ -583,78 +584,158 @@ function importTriage(ev) {
   const file = ev.target.files[0]; if (!file) return;
   file.text().then(txt => {
     let d = JSON.parse(txt); if (!Array.isArray(d)) d = d.episodes || d.triage || [];
-    let n = 0, skip = 0;
+    if (!Array.isArray(d)) throw new Error("cần danh sách episode");
+    const incoming = new Map(), repeated = new Set();
+    let skip = 0;
     for (const t of d) {
-      if (t && SIDX.has(t.ep) && CAUSES.some(c => c[0] === t.root_cause)) { ST.triage[t.ep] = {root_cause: t.root_cause, evidence: t.evidence || ""}; n++; }
-      else skip++;
+      if (!t || !SIDX.has(t.ep) || !CAUSES.some(c => c[0] === t.root_cause)
+          || (t.evidence != null && typeof t.evidence !== "string")) {
+        skip++; continue;
+      }
+      if (incoming.has(t.ep)) repeated.add(t.ep);
+      incoming.set(t.ep, {root_cause: t.root_cause, evidence: t.evidence || ""});
+    }
+    const conflicts = [];
+    let n = 0, same = 0;
+    for (const [ep, answer] of incoming) {
+      if (repeated.has(ep)) { conflicts.push(ep); continue; }
+      const before = ST.triage[ep];
+      if (before && (before.root_cause || before.evidence)) {
+        if (before.root_cause === answer.root_cause && before.evidence === answer.evidence) same++;
+        else conflicts.push(ep);
+        continue;
+      }
+      ST.triage[ep] = answer;
+      n++;
     }
     save(); renderSampleList(); if (CUR) openEp(CUR.ep);
-    alert(`Đã nhập ${n} episode; bỏ qua ${skip} dòng không thuộc mẫu hoặc sai nguyên nhân.`);
+    const summary = `Đã nhập ${n} episode mới. Trùng khớp ${same}. Bỏ qua ${skip} dòng ngoài mẫu hoặc sai định dạng.`;
+    const review = conflicts.length ? `\nGiữ nguyên ${conflicts.length} episode trùng. Xem lại thủ công: ${conflicts.join(", ")}.` : "";
+    alert(summary + review);
   }).catch(err => alert("Không đọc được triage.json: " + err.message));
   ev.target.value = "";
 }
 
 // ------------------------------------------------------------ 4. sửa nhãn
-function fixErrors(fx) {
-  const errs = [], s = fx.seq;
+const SPLIT_ID_BASE = 30000;
+const fixNumber = value => /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(String(value).trim())
+  && Number.isFinite(Number(value));
+const fixInteger = value => /^[+-]?\d+(?:\.0+)?$/.test(String(value).trim())
+  && Number.isSafeInteger(Number(value));
+
+function fixErrors(fx, labelTracks) {
   if (!OPS.includes(fx.op)) return ["chọn thao tác"];
-  if (!D.seqs[s]) return ["chọn sequence"];
-  const o = idx(s), n = D.seqs[s].n_frames;
-  const tr = parseInt(fx.track, 10), isInt = v => /^-?\d+$/.test(String(v).trim()), isNum = v => String(v).trim() !== "" && isFinite(+v);
-  if (!isInt(fx.track)) return ["track phải là số nguyên"];
-  const frames = o.labTr.get(tr);
-  if (!frames) errs.push(`không có track nhãn ${tr} trong ${s}` + (o.predTr.has(tr) ? " (đây là ID dự đoán; chỉ sửa track nhãn)" : ""));
-  const a = [fx.a1, fx.a2, fx.a3, fx.a4];
-  const fr = v => isInt(v) && +v >= 0 && +v < n;
+  const seq = fx.seq;
+  if (!Object.hasOwn(D.seqs, seq)) return ["chọn sequence"];
+  if (!fixInteger(fx.track)) return ["track phải là số nguyên"];
+
+  const index = idx(seq), n = D.seqs[seq].n_frames;
+  const tracks = labelTracks ?? index.labTr;
+  const track = Number(fx.track);
+  const frames = tracks.get(track);
+  if (!frames) {
+    const hint = index.labTr.has(track)
+      ? " (đã bị xóa hoặc gộp ở dòng trước)"
+      : index.predTr.has(track) ? " (đây là ID dự đoán; chỉ sửa track nhãn)" : "";
+    return [`không có track nhãn ${track} trong ${seq}${hint}`];
+  }
+
+  const a = [fx.a1, fx.a2, fx.a3, fx.a4].map(value => String(value ?? "").trim());
+  const inRange = value => fixInteger(value) && Number(value) >= 0 && Number(value) < n;
+  const frameError = `frame phải là số nguyên 0–${n - 1}`;
   switch (fx.op) {
-    case "delete_label":
-      if (!fr(a[0]) || (a[1] !== "" && !fr(a[1]))) errs.push(`frame phải là số nguyên 0–${n - 1}`);
-      else if (a[1] !== "" && +a[1] < +a[0]) errs.push("frame đến < frame từ");
-      else if (frames && !frames.some(f => f >= +a[0] && f <= +(a[1] === "" ? a[0] : a[1]))) errs.push("track không có dòng nào trong khoảng này");
+    case "delete_label": {
+      const end = a[1] || a[0];
+      if (!inRange(a[0]) || !inRange(end)) return [frameError];
+      if (Number(end) < Number(a[0])) return ["frame đến < frame từ"];
+      if (!frames.some(frame => frame >= Number(a[0]) && frame <= Number(end))) {
+        return ["track không có dòng nào trong khoảng này"];
+      }
       break;
+    }
     case "set_size":
-      if (![a[0], a[1], a[2]].every(v => isNum(v) && +v > 0)) errs.push("l, w, h phải là số dương");
-      else if ([a[0], a[1], a[2]].some(v => +v > 25)) errs.push("kích thước > 25 m, kiểm lại");
+      if (!a.slice(0, 3).every(value => fixNumber(value) && Number(value) > 0 && Number(value) <= 25)) {
+        return ["l, w, h phải lớn hơn 0 và không quá 25 m"];
+      }
       break;
-    case "set_yaw":
-      if (!fr(a[0])) errs.push(`frame phải là số nguyên 0–${n - 1}`);
-      else if (frames && !frames.includes(+a[0])) errs.push(`track không có hộp ở frame ${a[0]}`);
-      if (!isNum(a[1]) || Math.abs(+a[1]) > 7) errs.push("yaw là radian, trong khoảng ±2π");
-      break;
+    case "set_yaw": {
+      const errors = [];
+      if (!inRange(a[0])) errors.push(frameError);
+      else if (!frames.includes(Number(a[0]))) errors.push(`track không có hộp ở frame ${a[0]} sau các dòng trước`);
+      if (!fixNumber(a[1]) || Math.abs(Number(a[1])) > 2 * Math.PI) errors.push("yaw phải trong khoảng ±2π radian");
+      return errors;
+    }
     case "set_class":
-      if (!["1", "2", "3", "4", "5"].includes(String(a[0]).trim())) errs.push("class phải trong 1..5");
+      if (!fixInteger(a[0]) || Number(a[0]) < 1 || Number(a[0]) > 5) return ["class phải trong 1..5"];
       break;
     case "merge": {
-      if (!isInt(a[0])) { errs.push("a1 = track gộp vào (số nguyên)"); break; }
-      const other = o.labTr.get(+a[0]);
-      if (+a[0] === tr) errs.push("hai track trùng nhau");
-      else if (!other) errs.push(`không có track nhãn ${a[0]}`);
-      else if (frames && other.some(f => frames.includes(f))) errs.push("hai track có chung frame, không gộp được");
+      if (!fixInteger(a[0])) return ["a1 phải là ID nguyên của track gộp vào"];
+      const otherId = Number(a[0]), other = tracks.get(otherId);
+      if (otherId === track) return ["hai track trùng nhau"];
+      if (!other) return [`không có track nhãn ${a[0]} để gộp`];
+      if (other.some(frame => frames.includes(frame))) return ["hai track có chung frame, không gộp được"];
       break;
     }
     case "split":
-      if (!fr(a[0])) errs.push(`frame phải là số nguyên 0–${n - 1}`);
-      else if (frames && !(frames.some(f => f < +a[0]) && frames.some(f => f >= +a[0]))) errs.push("điểm tách phải nằm giữa track");
+      if (!inRange(a[0])) return [frameError];
+      if (!frames.some(frame => frame < Number(a[0])) || !frames.some(frame => frame >= Number(a[0]))) {
+        return ["điểm tách phải nằm giữa track"];
+      }
       break;
   }
-  return errs;
+  return [];
 }
+
+function checkFixRows(rows) {
+  const bySequence = new Map();
+  return rows.map((fix, i) => {
+    if (i >= MAX_FIX) return {errors: ["vượt 30 dòng, không chấm"]};
+    const seq = fix.seq;
+    if (!Object.hasOwn(D.seqs, seq)) return {errors: ["chọn sequence"]};
+    if (!bySequence.has(seq)) bySequence.set(seq, new Map(idx(seq).labTr));
+    const tracks = bySequence.get(seq);
+    const errors = fixErrors(fix, tracks);
+    if (errors.length) return {errors};
+
+    // Only track membership changes can affect whether a later row can be applied.
+    const track = Number(fix.track), frames = tracks.get(track), start = Number(fix.a1);
+    if (fix.op === "delete_label") {
+      const end = String(fix.a2 ?? "").trim() === "" ? start : Number(fix.a2);
+      const remaining = frames.filter(frame => frame < start || frame > end);
+      if (remaining.length) tracks.set(track, remaining);
+      else tracks.delete(track);
+    } else if (fix.op === "merge") {
+      tracks.set(track, frames.concat(tracks.get(start)));
+      tracks.delete(start);
+    } else if (fix.op === "split") {
+      const newId = SPLIT_ID_BASE + i + 1;
+      const moved = frames.filter(frame => frame >= start);
+      tracks.set(track, frames.filter(frame => frame < start));
+      tracks.set(newId, (tracks.get(newId) || []).concat(moved));
+      return {errors, newId};
+    }
+    return {errors};
+  });
+}
+
 function renderFixes() {
   const T = $("#fixTable"), F = ST.fixes;
+  const checks = checkFixRows(F);
   let h = `<tr><th>#</th><th class="l">op</th><th class="l">seq</th><th class="l">track</th><th class="l">a1</th><th class="l">a2</th><th class="l">a3</th><th class="l">a4</th><th class="l">Căn cứ (ghi chú, không xuất)</th><th class="l">Kiểm</th><th></th></tr>`;
   F.forEach((fx, i) => {
-    const errs = fixErrors(fx), lab = OP_ARGS[fx.op] || ["", "", "", ""];
+    const {errors, newId} = checks[i];
+    const lab = OP_ARGS[fx.op] || ["", "", "", ""];
     h += `<tr data-i="${i}"><td>${i + 1}</td>
     <td><select data-k="op" style="width:120px">${OPS.map(o => `<option ${o === fx.op ? "selected" : ""}>${o}</option>`).join("")}</select></td>
     <td><select data-k="seq" style="width:120px">${SEQS.map(s => `<option ${s === fx.seq ? "selected" : ""}>${s}</option>`).join("")}</select></td>
     <td><input data-k="track" value="${esc(fx.track)}"></td>
     ${[1, 2, 3, 4].map(j => `<td><input data-k="a${j}" value="${esc(fx["a" + j])}" placeholder="${lab[j - 1]}" ${lab[j - 1] ? "" : "disabled"}></td>`).join("")}
     <td><input data-k="note" value="${esc(fx.note || "")}" style="width:200px" placeholder="vd: 3 điểm trong hộp ở f12"></td>
-    <td class="msg ${errs.length ? "bad" : "ok"}">${errs.length ? errs.map(esc).join("<br>") : "hợp lệ"}${fx.op === "split" && !errs.length ? `<br><span class="mute">ID mới ${30000 + i + 1}</span>` : ""}</td>
+    <td class="msg ${errors.length ? "bad" : "ok"}">${errors.length ? errors.map(esc).join("<br>") : "hợp lệ"}${newId === undefined ? "" : `<br><span class="mute">ID mới ${newId}</span>`}</td>
     <td><button data-del="${i}">✕</button></td></tr>`;
   });
   T.innerHTML = h;
-  const nBad = F.filter(fx => fixErrors(fx).length).length;
+  const nBad = checks.filter(result => result.errors.length).length;
   $("#fixInfo").innerHTML = `${F.length}/${MAX_FIX} dòng` + (nBad ? ` · <span class="bad">${nBad} dòng chưa hợp lệ</span>` : "") + (F.length > MAX_FIX ? ' · <span class="bad">vượt 30 dòng</span>' : "");
   $("#fixAdd").disabled = F.length >= MAX_FIX;
   $$("[data-k]", T).forEach(el => {
@@ -678,22 +759,80 @@ function addFixFromEp(e) {
 }
 $("#fixAdd").onclick = () => { if (ST.fixes.length < MAX_FIX) { ST.fixes.push(newFix({seq: CUR ? CUR.seq : "sequence_01"})); save(); renderFixes(); } };
 $("#fixExport").onclick = () => {
-  const F = ST.fixes, bad = F.map((fx, i) => [i + 1, fixErrors(fx)]).filter(x => x[1].length);
+  const F = ST.fixes;
+  const invalidRows = checkFixRows(F).flatMap(({errors}, i) => errors.length ? [i + 1] : []);
   if (F.length > MAX_FIX) { alert("Quá 30 dòng: xóa bớt trước khi xuất."); return; }
-  if (bad.length && !confirm(`${bad.length} dòng chưa hợp lệ (dòng ${bad.map(b => b[0]).join(", ")}). Dòng sai sẽ không được chấm. Vẫn xuất?`)) return;
+  if (invalidRows.length && !confirm(`Dòng ${invalidRows.join(", ")} chưa hợp lệ sau khi kiểm theo thứ tự. Dòng sai sẽ không được chấm. Vẫn xuất?`)) return;
   const csvCell = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const lines = ["op,seq,track,a1,a2,a3,a4"].concat(F.map(fx => [fx.op, fx.seq, fx.track, fx.a1, fx.a2, fx.a3, fx.a4].map(v => csvCell(String(v ?? "").trim())).join(",")));
   download("fixes.csv", lines.join("\n") + "\n", "text/csv");
 };
+function parseFixCsv(text) {
+  const source = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const rows = [];
+  let row = [], value = "", inQuotes = false, afterQuote = false;
+
+  function finishField(endOfRow) {
+    row.push(value.trim());
+    value = "";
+    afterQuote = false;
+    if (endOfRow) {
+      if (row.some(field => field !== "")) rows.push(row);
+      row = [];
+    }
+  }
+
+  for (let i = 0; i < source.length; i++) {
+    const character = source[i];
+    if (inQuotes) {
+      if (character !== '"') {
+        value += character;
+      } else if (source[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else {
+        inQuotes = false;
+        afterQuote = true;
+      }
+      continue;
+    }
+
+    if (character === "," || character === "\n") {
+      finishField(character === "\n");
+    } else if (character === '"') {
+      if (afterQuote || value.trim()) throw new Error("dấu ngoặc kép ở sai vị trí");
+      value = "";
+      inQuotes = true;
+    } else if (!afterQuote) {
+      value += character;
+    } else if (character !== " " && character !== "\t") {
+      throw new Error("cần dấu phẩy hoặc xuống dòng sau trường có ngoặc kép");
+    }
+  }
+  if (inQuotes) throw new Error("chưa đóng dấu ngoặc kép");
+  finishField(true);
+  return rows;
+}
+
 $("#fixImport").onchange = ev => {
   const file = ev.target.files[0]; if (!file) return;
   file.text().then(txt => {
-    const ls = txt.replace(/^﻿/, "").split(/\r?\n/).filter(l => l.trim());
-    const hd = ls.shift().split(",").map(s => s.trim());
-    if (!["op", "seq", "track", "a1"].every(k => hd.includes(k))) throw new Error("thiếu tiêu đề op,seq,track,a1,a2,a3,a4");
-    const rows = ls.map(l => { const c = l.split(","); const o = {}; hd.forEach((k, i) => o[k] = (c[i] || "").trim()); return o; });
+    const csv = parseFixCsv(txt);
+    const headers = csv.shift() || [];
+    if (!["op", "seq", "track", "a1"].every(key => headers.includes(key))) {
+      throw new Error("thiếu tiêu đề op,seq,track,a1");
+    }
+    if (new Set(headers).size !== headers.length) throw new Error("tiêu đề CSV có cột trùng");
+    const rows = csv.map((fields, i) => {
+      if (fields.length > headers.length) throw new Error(`dòng dữ liệu ${i + 1} có cột thừa`);
+      const {op, seq, track, a1, a2, a3, a4} = Object.fromEntries(
+        headers.map((key, col) => [key, fields[col] ?? ""])
+      );
+      const sequence = fixInteger(seq) ? `sequence_${String(Number(seq)).padStart(2, "0")}` : seq;
+      return newFix({op, seq: sequence, track, a1, a2: a2 ?? "", a3: a3 ?? "", a4: a4 ?? ""});
+    });
     if (ST.fixes.length && !confirm(`Thay ${ST.fixes.length} dòng hiện có bằng ${rows.length} dòng từ tệp?`)) return;
-    ST.fixes = rows.map(r => newFix({op: r.op, seq: /^\d+$/.test(r.seq) ? "sequence_" + r.seq.padStart(2, "0") : r.seq, track: r.track, a1: r.a1, a2: r.a2 || "", a3: r.a3 || "", a4: r.a4 || ""}));
+    ST.fixes = rows;
     save(); renderFixes();
   }).catch(err => alert("Không đọc được fixes.csv: " + err.message));
   ev.target.value = "";
@@ -708,11 +847,11 @@ TYPES.forEach(t => $("#ht-" + t).onchange = drawHeat);
 const heatCv = $("#heat");
 heatCv.onmousemove = ev => { const e = heatHit(ev); heatCv.style.cursor = e ? "pointer" : "default"; if (e) $("#heatInfo").textContent = epLabel(e); };
 heatCv.onclick = ev => { const e = heatHit(ev); if (e) openEp(e.ep); };
-$("#btnCode").onclick = () => { const c = $("#code").value; if (!c.trim()) { alert("Nhập mã nhóm."); return; } setCode(c); showTab("sample"); };
+$("#btnCode").onclick = () => { const c = $("#code").value; if (!/^[A-Za-z0-9_-]{2,24}$/.test(c.trim())) { alert("Mã nhóm cần 2–24 chữ không dấu, số, dấu - hoặc _."); return; } setCode(c); showTab("sample"); };
 $("#code").onkeydown = ev => { if (ev.key === "Enter") $("#btnCode").click(); };
 renderReport();
 setCode(localStorage.getItem("d28:last") || "");
-window.D28_APP = {fnv1a, sampleEps, fixErrors};   // để kiểm thử trong console
+window.D28_APP = {fnv1a, sampleEps, fixErrors, checkFixRows};   // để kiểm thử trong console
 </script>
 </body>
 </html>

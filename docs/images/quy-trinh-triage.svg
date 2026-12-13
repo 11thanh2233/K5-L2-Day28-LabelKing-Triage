@@ -63,11 +63,11 @@
 <text x="910.0" y="158.0" font-size="12.5" fill="#2d2d2d" text-anchor="middle" font-weight="400">điều kiện; bảo vệ</text>
 <text x="910.0" y="176.0" font-size="12.5" fill="#2d2d2d" text-anchor="middle" font-weight="400">trước đội mô hình</text>
 <rect x="844" y="236" width="132" height="26" rx="5" fill="#101a2b"/>
-<text x="910.0" y="254" font-size="12" fill="#e6edf7" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">report.md</text>
+<text x="910.0" y="254" font-size="12" fill="#e6edf7" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">group_report.md</text>
 <rect x="844" y="267" width="132" height="26" rx="5" fill="#101a2b"/>
 <text x="910.0" y="285" font-size="12" fill="#e6edf7" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">decision.md</text>
 <line x1="910.0" y1="220" x2="910.0" y2="236" stroke="#667085" stroke-dasharray="3 3"/>
 <line x1="820.0" y1="136.0" x2="827.0" y2="136.0" stroke="#667085" stroke-width="2"/><polygon points="836.0,136.0 827.0,131.0 827.0,141.0" fill="#667085"/>
-<text x="20.0" y="324.0" font-size="13" fill="#667085" text-anchor="start" font-weight="400">Ô cam: phần nặng nhất của buổi. Tệp nền đen: thứ nhóm nộp trong ket-qua/ (tệp đầu tiên là đầu vào được phát).</text>
+<text x="20.0" y="324.0" font-size="13" fill="#667085" text-anchor="start" font-weight="400">Tệp nền đen là đầu vào hoặc đầu ra của từng chặng. Xem đường dẫn nộp trong SUBMISSION.md.</text>
 <text x="20.0" y="346.0" font-size="13" fill="#667085" text-anchor="start" font-weight="400">Chạy script thì không giới hạn; mẫu 40 episode và 30 thao tác sửa thì có hạn.</text>
 </svg>
