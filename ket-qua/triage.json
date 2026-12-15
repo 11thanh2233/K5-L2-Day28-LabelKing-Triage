@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "03-size-L1370-49",
+    "root_cause": "MDL",
+    "evidence": "Xe buýt dài 12,2–12,4 m theo nhãn khi ở gần (20–29 m, 675–1528 điểm). v1 cho dài 10,1–13,3 m, khớp nhãn; v2 chỉ 6,3–8,3 m (≈0,62 lần) suốt 10 frame. Ở f59 hộp nhãn chứa 1528 điểm, hộp v2 chỉ 443, tức v2 bỏ ngoài phần lớn thân xe. Nhãn ổn định nên lỗi nằm ở v2. v2 có 30 episode size class 3, v1 có 0."
+  },
+  {
+    "ep": "04-id-L1238-26",
+    "root_cause": "SNS",
+    "evidence": "Track L1238 có 0 điểm ở f23–24 (seq04 mất trọn cung 0°–120° từ f10 đến f24), f23–25 không bản nào khớp. Sau đó cả v1 (20126→20211) và v2 (20116→20203) cùng cấp ID mới ở f26, lúc xe cách 29,6 m với 77 điểm. Đổi ID do track bị cắt khi cảm biến mất điểm, không phải riêng v2."
+  },
+  {
+    "ep": "01-id-P20007-26",
+    "root_cause": "MDL",
+    "evidence": "v2 cho P20007 nhảy từ L1106 (35,8 m, 89 điểm) sang L1228 (41,1 m, 79 điểm) ở f26; hai xe cách nhau khoảng 5,3 m và đều đủ điểm. v1 giữ P20007 trên L1106 và P20121 trên L1228 suốt f22–30. Nhãn hai track ổn định (lwh 3,7–4,5×1,9–2,0 và 3,5–4,5×1,9–2,0), nên đây là lỗi liên kết của v2."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "v2 hoán đổi ID giữa L1226 và xe bên cạnh L1190 ở f16 (P20108→P20072), lúc L1226 cách 42,6 m với 66 điểm, IoU cặp khớp 0,71. v1 giữ một ID P20118 cho L1226 suốt f14–20. Nhãn không đổi kích thước (lwh 4,0×1,8)."
+  },
+  {
+    "ep": "01-cls-L1339-43",
+    "root_cause": "LBL",
+    "evidence": "Mã tạm. Ở f39–43 có hai track nhãn chồng lên cùng một vật: L1339 (cls 2) và L1350 (cls 1), tâm lệch nhau 0,03–0,18 m, số điểm gần như trùng (42/44, 56/56, 80/80, 108/108, 125/126). Episode cls sinh ra vì phép khớp tham lam ghép chéo hai hộp trùng: hộp dự đoán cls 1 (9 điểm) rơi vào L1339. v1 và v2 cho kết quả y hệt nên không phải suy giảm của v2. Giả thuyết còn lại: MDL (dự đoán cũng có hai hộp chồng nhau). Phép đo phân biệt: xem đám mây gốc có hai vật cạnh nhau không; tâm lệch 0,1 m thì không thể là hai xe."
+  },
+  {
+    "ep": "01-size-L1411-49",
+    "root_cause": "MDL",
+    "evidence": "Nhãn 7,00×2,50×3,50 m (cls 3, 188 điểm, 31,5 m). v1 cho dài 6,96 m, khớp nhãn; v2 cho 4,31 m, đúng tỉ lệ ≈0,62 thấy ở các xe buýt khác của v2. Mã MDL vì v1 và nhãn thống nhất. Giả thuyết còn lại LBL: track chỉ dài 1 frame và kích thước tròn số; hộp v2 chứa 185 điểm so với 188 của hộp nhãn. Phép đo phân biệt: đo chiều dài đám điểm gốc ở f49 (BEV phát kèm chỉ có 18 điểm trong vùng, chưa đủ)."
+  },
+  {
+    "ep": "03-id-L1329-47",
+    "root_cause": "SNS",
+    "evidence": "L1329 có 0 điểm suốt f43–50 dù chỉ cách 22 m và đứng yên (0,1 m/s); seq03 mất trọn cung −180°…−60° từ f38 đến f50. Ở f47 v2 khớp một hộp 0 điểm, score 0,48, rồi mất lại; v1 cũng đổi ID (20220→20239). Từ f51 track có lại 78 điểm."
+  },
+  {
+    "ep": "03-size-L1251-21",
+    "root_cause": "MDL",
+    "evidence": "Xe buýt cách 66,4 m, nhãn dài 10,18 m với 89 điểm. v1 dài 9,83 m (44 điểm trong hộp), v2 6,10 m (16 điểm). Tỉ lệ v2/nhãn 0,60 giống các episode size class 3 khác. Frame này là khoảng đứt của seq03 nhưng v1 vẫn cho đúng kích thước, nên khoảng đứt không giải thích được việc v2 co hộp."
+  },
+  {
+    "ep": "03-id-P20038-18",
+    "root_cause": "MDL",
+    "evidence": "Hai xe hai bánh đi ngược chiều (L1127 hướng ~270°, L1170 hướng ~90°) gặp nhau ở f18, cách xe 9,6–11,1 m, 590–599 điểm mỗi hộp. v2 cho P20038 nhảy từ L1127 sang L1170 và P20066 nhảy ngược lại; v1 giữ đúng P20038 cho L1127 và P20065 cho L1170 suốt f15–20."
+  },
+  {
+    "ep": "05-yaw-L1184-6",
+    "root_cause": "MDL",
+    "evidence": "Xe hai bánh đứng yên (0,1 m/s), nhãn hướng 81°–91° ổn định cả track. v1 cho 81°–92°, khớp nhãn; v2 lật 180° (261°–272°) ở f6–9 khi xe cách 51–75 m và chỉ có 7–22 điểm, rồi đúng lại từ f11 (93°). v2 có 7 episode yaw class 4, v1 có 0. Giả thuyết còn lại SNS do ít điểm; v1 dùng cùng số điểm mà vẫn đúng hướng, nên nghiêng MDL."
+  },
+  {
+    "ep": "02-id-L1126-3",
+    "root_cause": "MDL",
+    "evidence": "Hai xe đi cạnh nhau (L1126 và L1118, cùng hướng ~136°, cách xe 28–29 m, 37–50 điểm). v2 hoán đổi P20026 và P20018 ở f3; v1 giữ P20026 cho L1126 suốt f2–4. Nhãn ổn định (lwh 4,5×1,8)."
+  },
+  {
+    "ep": "01-id-L1114-18",
+    "root_cause": "MDL",
+    "evidence": "v2 bỏ mất L1114 ở f16–17 dù hộp có 58–68 điểm ở 47 m, rồi cấp ID mới P20115 từ f18. v1 giữ một ID P20009 suốt f0–22. Nhãn không đổi kích thước (lwh 3,7–4,1×1,9–2,0), không gần khoảng đứt (seq01 không có khoảng đứt)."
+  },
+  {
+    "ep": "01-id-L1378-50",
+    "root_cause": "SNS",
+    "evidence": "L1378 có 0 điểm ở f43–49 (16–39 m) vì seq01 mất trọn cung 60°–180° ở f40–54; ra khỏi cung ở f50 thì có ngay 1172 điểm. Cả v1 (20261→20286) và v2 đều cấp ID mới ở f50. Đổi ID là hệ quả của đoạn mất điểm."
+  },
+  {
+    "ep": "04-id-L1259-25",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ cách 14 m, 142–144 điểm ở f21–22, v2 không khớp từ f21 đến f24 rồi cấp ID mới P20201 (trước đó P20139). v1 khớp P20149 ở f21–23 và f25. f24 có 0 điểm (cung mất điểm seq04), nhưng v2 đã mất track từ f21 khi điểm còn nhiều."
+  },
+  {
+    "ep": "02-id-L1212-22",
+    "root_cause": "MDL",
+    "evidence": "Hai xe ngược chiều gặp nhau ở 37–39 m: L1212 (hướng 87°, 22 điểm) và L1177 (hướng 269°, 56 điểm). v2 hoán đổi P20092 và P20075 ở f22; v1 giữ P20100 cho L1212 và P20076 cho L1177. Cùng sự kiện với 02-id-L1177-22."
+  },
+  {
+    "ep": "02-id-L1177-22",
+    "root_cause": "MDL",
+    "evidence": "Phía bên kia của lần hoán đổi ở f22: từ f22 v2 gán P20092 (ID của L1212) cho L1177 (38,8 m, 56–119 điểm ở f22–26). v1 giữ một ID P20076 suốt f18–26. Hai xe ngược hướng 180° nên nhãn khó nhầm; lỗi ở bộ liên kết của v2."
+  },
+  {
+    "ep": "03-id-P20066-18",
+    "root_cause": "MDL",
+    "evidence": "Phía bên kia của cặp xe hai bánh đi ngược chiều ở seq03 f18: P20066 theo L1170 ở f15–17 rồi nhảy sang L1127 (9,6 m, 590 điểm) ở f18–20. v1 không đổi ID ở cả hai track. Hướng nhãn hai track ngược nhau ~180° nên không nhầm do nhãn."
+  },
+  {
+    "ep": "03-id-L1125-13",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ cách 31 m, 13–32 điểm. v2 không khớp ở f9–12 rồi cấp ID mới P20060 ở f13; v1 khớp P20043 ở f10–13 và f16. Giả thuyết còn lại SNS (13–27 điểm). v1 bắt được với cùng số điểm, nên nghiêng MDL."
+  },
+  {
+    "ep": "05-id-L1147-9",
+    "root_cause": "MDL",
+    "evidence": "Xe con cách 7–19 m với 510–2619 điểm ở f6–8, v2 không khớp cả ba frame rồi cấp ID mới P20098 ở f9. v1 khớp f6–7 và giữ P20031 suốt f3–13. Không có khoảng đứt hay cung mất điểm ở đoạn này."
+  },
+  {
+    "ep": "05-yaw-L1424-31",
+    "root_cause": "LBL",
+    "evidence": "Nhãn L1424 hướng 267°–270° ở f29–30, rồi đột ngột thành 77°–88° từ f31 đến f35, trong khi xe gần như đứng yên (1,0 m/s) và có 62–2596 điểm. v1 và v2 cùng cho 259°–269° ở mọi frame, khớp với hai frame đầu của chính nhãn. Nhãn lật 180° ở 5 frame cuối; sửa bằng 5 dòng set_yaw (dòng 26–30 của fixes.csv)."
+  },
+  {
+    "ep": "03-id-P20227-47",
+    "root_cause": "MDL",
+    "evidence": "Hai xe đỗ (0,1 m/s) cạnh nhau: L1346 ở 32 m (36 điểm) và L1353 ở 35,6 m (20–23 điểm). v2 cho P20227 nhảy từ L1346 sang L1353 ở f47 và P20230 nhảy ngược lại; v1 giữ P20230 cho L1346 và P20233 cho L1353 suốt f43–51. Hai hộp có điểm nên không phải SNS."
+  },
+  {
+    "ep": "01-size-L1101-0",
+    "root_cause": "MDL",
+    "evidence": "Xe buýt cách 36 m, nhãn dài 12,3–13,2 m ở f0–5. v1 dài 12,0–13,3 m; v2 7,4–8,2 m (≈0,62). Ở f0 hộp nhãn chứa 633 điểm, hộp v2 chỉ 158. Nhãn có điểm lạ ở f6 (dài 8,9 m, cls 2), nhưng episode nằm ở f0–5 nơi nhãn ổn định."
+  },
+  {
+    "ep": "05-size-L1145-3",
+    "root_cause": "MDL",
+    "evidence": "Xe buýt cách 58 m, nhãn 9,9×2,41×3,3 m với 32 điểm. v1 dài 10,1 m (27 điểm trong hộp), v2 6,26 m (1 điểm trong hộp). Tỉ lệ v2/nhãn 0,63, cùng mẫu với các xe buýt khác."
+  },
+  {
+    "ep": "04-size-L1204-8",
+    "root_cause": "MDL",
+    "evidence": "Xe buýt cách 20,6 m, 2767–2975 điểm. Nhãn dài 12,17 và 11,87 m, v1 11,80 và 11,48 m, v2 7,31 và 7,12 m. Hộp v2 chứa 1758 điểm so với 2767 của hộp nhãn ở f8, tức v2 bỏ ngoài khoảng 1000 điểm của thân xe."
+  },
+  {
+    "ep": "04-miss-L1370-42",
+    "root_cause": "SNS",
+    "evidence": "Xe cách 64–70 m, chỉ 17–32 điểm. Trượt ở f42, f45, f47, f49 ở cả v1 và v2, đúng cùng các frame; các frame xen giữa thì cả hai bản đều khớp. Recall lát ≥ 50 m là 74,5% ở v1 và 74,4% ở v2. Giả thuyết còn lại MDL (nhấp nháy chung của cả hai bản); số điểm ở frame trượt (17–31) không thấp hơn frame khớp (15–32), nên chưa phân biệt được; phép đo tiếp theo là xem score của dự đoán ở các frame trượt có nằm ngay dưới ngưỡng không."
+  },
+  {
+    "ep": "04-miss-L1212-10",
+    "root_cause": "SNS",
+    "evidence": "L1212 có 0 điểm ở cả 3 frame f10–12 dù chỉ cách 45,8 m; seq04 mất trọn cung 0°–120° ở f10–24 (559 hộp nhãn trong các cung mất điểm có recall 14,7% ở cả hai bản). v1 cũng trượt 3/3 frame."
+  },
+  {
+    "ep": "01-miss-L1292-26",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ cách 10–28 m, 107 và 214 điểm ở f27–28. v2 trượt cả 5 frame; v1 khớp 4/5 (chỉ trượt f30 khi còn 2 điểm). Người đi bộ có ≥ 30 điểm ngoài vùng có vấn đề dữ liệu: v1 95,9% (213/222), v2 25,7% (57/222)."
+  },
+  {
+    "ep": "03-fp-P20132-22",
+    "root_cause": "PRC",
+    "evidence": "Dự đoán xe con 26–58 m, 27–382 điểm, không có nhãn khớp ở f22–25. seq03 f22–30 nhãn lệch đúng một frame: khoảng cách trung vị từ hộp nhãn tới dự đoán gần nhất là 6,8 m cùng frame nhưng 0,21 m nếu so với frame k+1. Lệch bắt đầu ngay sau khoảng đứt 2 s ở f21. v1 cũng có 38 FP ở f22 (v2 34)."
+  },
+  {
+    "ep": "04-miss-L1192-10",
+    "root_cause": "SNS",
+    "evidence": "Hộp có 1193 điểm ở f9 rồi 0 điểm ở f10–12 tại 36 m. Không vật nào mất từ hơn 1000 điểm xuống 0 trong 1 s do khoảng cách; f10 là frame đầu tiên seq04 mất trọn cung 0°–120°. v1 cũng trượt 3/3."
+  },
+  {
+    "ep": "01-fp-P20118-18",
+    "root_cause": "LBL",
+    "evidence": "Cả v1 (P20117) và v2 (P20118) cùng thấy một xe ở f18–23 với 30–2393 điểm (gần nhất 6,7 m), nhưng không có hộp nhãn nào; track nhãn L1273 của chính xe này chỉ bắt đầu từ f24 (1361 điểm). Nhãn thiếu 6 frame đầu của track. Không có thao tác thêm hộp trong fixes.csv nên ghi thành khuyến nghị trong báo cáo."
+  },
+  {
+    "ep": "01-miss-L1434-53",
+    "root_cause": "SNS",
+    "evidence": "Mã tạm. Xe đỗ cách 37,5 m chỉ có 7 điểm cả 3 frame f53–55, nằm sau một xe cao 2,2 m cách 34 m nên bị che; v1 cũng trượt 3/3. Giả thuyết còn lại LBL: ở f56 track L1434 nhảy 4,3 m sang chính vị trí xe cao đó, kích thước đổi từ 4,5×1,8×1,6 thành 3,8×2,1×2,2. Phép đo phân biệt: đếm điểm trong hộp ở f53–55 sau khi loại phần bị che, và kiểm ID nhãn quanh f56."
+  },
+  {
+    "ep": "01-miss-L1378-43",
+    "root_cause": "SNS",
+    "evidence": "L1378 có 0 điểm ở 6 frame f43–49 (16–39 m), nằm trong cung 60°–180° mà seq01 mất trọn ở f40–54; ra khỏi cung ở f50 thì có 1172 điểm. v1 trượt 6/7 frame của cùng khoảng."
+  },
+  {
+    "ep": "02-miss-L1313-37",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ. v2 trượt f37–38, f40–41, f43–45, trong đó f41, f43, f44 có 61–162 điểm ở 12–22 m. v1 khớp liên tục f39–48 và chỉ trượt f37–38 khi còn 5–7 điểm ở 51–63 m. Riêng f37–38 là SNS; phần còn lại của episode là v2 bỏ sót người đi bộ đủ điểm."
+  },
+  {
+    "ep": "04-miss-L1371-38",
+    "root_cause": "SNS",
+    "evidence": "Xe cách 49 m chỉ có 7 điểm ở f38–40, cả v1 và v2 cùng trượt; từ f41 khi xe tới gần hơn (8–21 điểm) cả hai bản khớp lại. Recall lát < 8 điểm: 8,2% (73/888) ở v1 và 8,0% (71/888) ở v2."
+  },
+  {
+    "ep": "02-fp-P20264-11",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán người đi bộ của v2 có 0 điểm LiDAR ở cả 3 frame, kích thước giữ nguyên 0,63×0,59×1,70, score 0,41–0,43. Dự đoán v1 gần nhất cách 22–26 m. v2 có 52 FP với 0 điểm, v1 có 0, nên đây là hộp ảo do v2 sinh ra."
+  },
+  {
+    "ep": "04-fp-P20284-53",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán người đi bộ của v2 có 0 điểm ở cả 4 frame f53–56 (14–44 m), kích thước cố định 0,79×0,71×1,70, score 0,35–0,49. v1 không có hộp nào trong vòng 11,7 m. Cùng mẫu hộp ảo 0 điểm của v2 (52 FP 0 điểm ở v2, 0 ở v1)."
+  },
+  {
+    "ep": "02-miss-L1188-9",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ cách 19–35 m, 32–83 điểm. v2 trượt f9–11 rồi mới bắt được ở f12; v1 khớp cả f9–12. Không có khoảng đứt hay cung mất điểm ở seq02 f9–12."
+  },
+  {
+    "ep": "04-miss-L1233-15",
+    "root_cause": "SNS",
+    "evidence": "Track 0 điểm cả 8 frame f15–22 ở khoảng 61 m, nằm trọn trong đoạn seq04 mất cung 0°–120° (f10–24); v1 trượt 7/8. Giả thuyết còn lại LBL (hộp thừa). Khác 9 track ma: kích thước nhãn dao động (độ lệch chuẩn chiều dài 0,24 m) thay vì giữ nguyên. Phép đo phân biệt: không làm được trong gói vì track kết thúc trước khi cung có điểm lại."
+  },
+  {
+    "ep": "03-miss-L1336-39",
+    "root_cause": "SNS",
+    "evidence": "Xe đỗ (0,1 m/s) cách 18,9 m có 0 điểm suốt 12 frame f39–50 rồi có lại 42–47 điểm từ f51 ở đúng chỗ cũ. Đoạn 0 điểm trùng chính xác với f38–50 seq03 mất cung −180°…−60°. v1 trượt 12/12."
+  },
+  {
+    "ep": "05-miss-L1493-42",
+    "root_cause": "SNS",
+    "evidence": "Xe buýt cách 45 m có 908, 6966, 7994 điểm ở f39–41 rồi 0 điểm ở f42–45. seq05 mất trọn cung 60°–180° ở f38–52. v1 cũng trượt 4/4. Số điểm rơi từ gần 8000 xuống 0 trong 1 s không thể do khoảng cách."
+  }
+]
