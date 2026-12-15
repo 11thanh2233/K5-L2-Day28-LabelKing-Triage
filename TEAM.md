@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: LabelKing
+- Mã nhóm dùng cho evalkit và giao diện: `LABELKING`
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trần Quang Nam | 2A202603118 | P5 Điều phối, trưởng nhóm | Giữ giờ, kiểm mốc nộp và tag `fixes-d28`, `nop-d28`; giữ quy tắc dữ liệu; viết danh sách tính năng CVAT (nâng cao A) |
+| Võ Duy Thành | 2A202603211 | P1 Trưởng đánh giá | `ket-qua/metrics_repro.md`, `ket-qua/slices.md`; công cụ kiểm sức khỏe track và đẩy lên CVAT (nâng cao B, `src/tinh-nang/`) |
+| Nguyễn Minh Hiếu | 2A202603169 | P2 Trưởng phân loại | `ket-qua/triage.json`, `ket-qua/sample40.json`; hợp nhất phần phân loại của cả nhóm |
+| Bùi Anh Dũng | 2A202603033 | P3 Trưởng sửa nhãn | `ket-qua/fixes.csv` và căn cứ LiDAR cho từng thao tác |
+| Lê Vĩnh Khải | 2A202603322 | P4 Trưởng báo cáo | `report/team/group_report.md`, `ket-qua/decision.md`, `ket-qua/present.pdf` |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
@@ -15,6 +19,4 @@
 | P4 | Trưởng báo cáo | T6 (110–135′) | Giữ `report/team/group_report.md`, `decision.md`, `present.pdf` |
 | P5 | Điều phối | cả buổi | Giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật dữ liệu |
 
-Trưởng đánh giá dẫn cả T2 và T3. Nhóm 5 người có Điều phối riêng. Nhóm 4 người giao Trưởng sửa nhãn kiêm Điều phối. Ở T4, chia 40 episode cho cả nhóm và phản biện chéo ít nhất 5 episode của người khác mỗi người.
-
-Điền tệp này trước phút 10. Dùng mã nhóm 2–24 ký tự gồm chữ in hoa không dấu, số, dấu - hoặc _. Giữ nguyên mã đến lúc nộp. Từng thành viên ghi phần đóng góp và điều đã học vào [mẫu báo cáo cá nhân](templates/individual_report.md).
+Chia mẫu 40 episode ở T4: Hiếu 8 (id), Thành 8 (size, yaw, cls), Dũng 8 (miss), Khải 8 (id, fp), Nam 8 (miss, id). Mỗi người phản biện chéo 5 episode của người khác; Hiếu hợp nhất và xử lý mục trùng.
